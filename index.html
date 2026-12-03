@@ -109,11 +109,14 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:
 .kids:before{width:180px;height:180px;background:#FFC4D6;top:-60px;inset-inline-end:-40px}
 .kids:after{width:120px;height:120px;background:#BDE3FF;bottom:-50px;inset-inline-start:30%}
 .kids>*{position:relative;z-index:1}
+.kbanner{display:block;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px rgba(14,26,51,.18);margin-bottom:22px;transition:transform .2s}.kbanner:hover{transform:translateY(-3px)}
+.kbanner img{width:100%;height:auto}
+.klogo{width:150px;height:150px;filter:drop-shadow(0 12px 20px rgba(120,60,0,.25))}
 .yt{width:96px;height:96px;border-radius:28px;background:#FF0033;display:grid;place-items:center;box-shadow:0 16px 34px rgba(255,0,51,.3)}
 .yt svg{width:46px;height:46px}
 .kids h2{margin:6px 0 8px}
 .kids .btn{background:#FF0033;color:#fff;box-shadow:0 10px 26px rgba(255,0,51,.28)}
-@media(max-width:760px){.kids{grid-template-columns:1fr;padding:32px;text-align:center}.kids .yt{margin:0 auto}}
+@media(max-width:760px){.kids{grid-template-columns:1fr;padding:32px;text-align:center}.kids .yt,.kids .klogo{margin:0 auto}.kbanner{border-radius:20px}}
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
@@ -188,8 +191,9 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
 </div></section>
 
 <section id="kids" style="padding-top:20px"><div class="wrap">
+ <a class="kbanner rev" id="ytBanner" target="_blank" rel="noopener"><img src="assets/kids-banner.webp" alt="حكايات من نور – قصص الأنبياء للأطفال" loading="lazy" width="1200" height="675"></a>
  <div class="kids rev">
-  <div class="yt"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 7.5v9l7.5-4.5z"/></svg></div>
+  <img class="klogo" src="assets/kids-logo.webp" alt="حكايات من نور" loading="lazy" width="280" height="280">
   <div><div class="kick" style="color:#C2185B" data-t="k_kick"></div><h2 data-t="k_h"></h2><p class="sub" data-t="k_sub" style="color:#4A4F66"></p></div>
   <a class="btn" id="ytBtn" target="_blank" rel="noopener"><span data-t="k_btn"></span></a>
  </div>
@@ -240,7 +244,7 @@ en:{brand:'Dr. Tarek Heikal',n_apps:'Apps',n_soon:'Coming soon',n_kids:'Kids cha
  ack:'A bedside emergency toolkit for ER, ICU, cardiology and triage teams: 67 ER guideline topics, blood gas, ECG, scores, drug calculators, ID & lab-report scanning and a full printable case report.',ack_l:'Try the web version now',
  mc:'Free clinical calculators for every specialty – fast, accurate and offline – plus lab normal and critical values. Arabic and English.',mc_l:'Tell me when it launches',
  mc_wa:'Hello Dr. Tarek, please tell me when Smart MedCalc launches.',wa_hi:'Hello Dr. Tarek, I visited tarekheikal.com and have a question.',
- k_kick:'Our children’s channel on YouTube',k_h:'Hekayat Men Nour · حكايات من نور',k_sub:'Stories and fun, useful videos for children. Subscribe and watch with your kids.',k_btn:'Watch on YouTube',k_soon:'Channel link coming soon',
+ k_kick:'Our children’s channel on YouTube',k_h:'Hekayat Men Nour · حكايات من نور',k_sub:'Stories of the Prophets for children, told in a fun and engaging way. Subscribe and watch with your kids.',k_btn:'Watch on YouTube',k_soon:'Channel link coming soon',
  b_kick:'About me',b_h:'A doctor who builds apps',b_p1:'I am Dr. Tarek Mohamed Heikal, director of an oncology center in Egypt, and I have worked in oncology for about 28 years. My apps grow out of that experience: practical tools that save doctors time and support better decisions at the bedside.',
  b_p2:'Beyond medicine, I am a photographer with many exhibitions and art awards to my name. I love drawing and artistic design, and I design software and websites – from a Quran companion to an AI photo editor – and produce videos for children.',
  ct_h:'Let’s talk',ct_sub:'Questions, subscriptions, feedback or collaboration – I would be happy to hear from you.',ft:'© 2026 Dr. Tarek Heikal'},
@@ -253,7 +257,7 @@ ar:{brand:'د. طارق هيكل',n_apps:'التطبيقات',n_soon:'قريبا
  ack:'حقيبة الطوارئ بجانب السرير لفرق الطوارئ والرعاية المركزة والقلب والفرز: 67 حالة طوارئ بأحدث الإرشادات، غازات الدم، ECG، المقاييس، حاسبات الأدوية، قراءة البطاقة والتحاليل، وتقرير حالة كامل للطباعة.',ack_l:'جرّب نسخة الويب الآن',
  mc:'حاسبات طبية مجانية لكل التخصصات – سريعة ودقيقة وبدون إنترنت – مع القيم الطبيعية والحرجة للتحاليل. بالعربية والإنجليزية.',mc_l:'بلّغني عند الإطلاق',
  mc_wa:'السلام عليكم د. طارق، بلّغني لما Smart MedCalc ينزل.',wa_hi:'السلام عليكم د. طارق، زرت موقع tarekheikal.com وعندي سؤال.',
- k_kick:'قناة الأطفال على يوتيوب',k_h:'حكايات من نور',k_sub:'حكايات وفيديوهات ممتعة ومفيدة للأطفال. اشترك وشاهدها مع أولادك.',k_btn:'شاهد على يوتيوب',k_soon:'رابط القناة قريباً',
+ k_kick:'قناة الأطفال على يوتيوب',k_h:'حكايات من نور',k_sub:'قصص الأنبياء للأطفال بأسلوب ممتع ومشوّق. اشترك وشاهدها مع أولادك.',k_btn:'شاهد على يوتيوب',k_soon:'رابط القناة قريباً',
  b_kick:'من أنا',b_h:'طبيب يصنع التطبيقات',b_p1:'أنا د. طارق محمد هيكل، مدير أحد مراكز الأورام في مصر، وأعمل في مجال طب الأورام منذ نحو 28 عاماً. من هذه الخبرة تولد تطبيقاتي: أدوات عملية توفّر وقت الطبيب وتدعم قراراته بجانب المريض.',
  b_p2:'وبعيداً عن الطب، أنا مصوّر فوتوغرافي شاركت في العديد من المعارض وفزت بكثير من الجوائز الفنية، وأهوى الرسم والتصميم الفني، وأصمّم البرامج والمواقع – من رفيق للقرآن الكريم إلى محرر صور بالذكاء الاصطناعي – وأنتج فيديوهات للأطفال.',
  ct_h:'تواصل معي',ct_sub:'أسئلة أو اشتراكات أو اقتراحات أو تعاون – يسعدني تواصلك.',ft:'© 2026 د. طارق هيكل'}};
@@ -270,7 +274,7 @@ function render(l){
  document.querySelector('.wa-haris').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.haris_wa);
  document.querySelector('.wa-mc').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.mc_wa);
  const yb=document.getElementById('ytBtn');
- if(YT){yb.href=YT;yb.querySelector('span').textContent=t.k_btn;yb.style.opacity=1;yb.style.pointerEvents=''}
+ if(YT){document.getElementById('ytBanner').href=YT;yb.href=YT;yb.querySelector('span').textContent=t.k_btn;yb.style.opacity=1;yb.style.pointerEvents=''}
  else{yb.removeAttribute('href');yb.querySelector('span').textContent=t.k_soon;yb.style.opacity=.6;yb.style.pointerEvents='none'}
  document.title=l==='ar'?'د. طارق هيكل – طبيب ومطوّر تطبيقات':'Dr. Tarek Heikal – Physician & App Developer';
  try{localStorage.setItem('lang',l)}catch(e){}
