@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dr. Tarek Heikal – Physician & App Developer</title>
-<meta name="description" content="Dr. Tarek Heikal – physician and app developer from Egypt. Smart Oncotools, Smart Editor, Al-Wasila, Acute Care Kit and Smart MedCalc.">
+<meta name="description" content="Dr. Tarek Heikal – physician and app developer from Egypt. Smart Oncotools, Smart Editor, Al-Wasila, Dr. Haris, Acute Care Kit and Smart MedCalc.">
 <meta property="og:title" content="Dr. Tarek Heikal – Physician & App Developer">
 <meta property="og:description" content="Apps built by a doctor: Smart Oncotools, Smart Editor, Al-Wasila – and more coming soon.">
 <meta property="og:image" content="https://tarekheikal.com/assets/og.jpg">
@@ -36,7 +36,7 @@ a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
 .hero{position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 85% -10%,#1E3F86 0,transparent 60%),radial-gradient(700px 400px at 0% 110%,#3A2A0C 0,transparent 60%),var(--navy);color:#fff;padding:84px 0 96px}
 .hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{display:none}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{width:100%;height:440px;max-width:330px;margin:0 auto;order:-1}.portrait{inset:0 24px}.stack .ic{width:58px;height:58px;border-radius:16px}}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(232,181,74,.45);background:rgba(232,181,74,.1);color:var(--gold2);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(232,181,74,.2)}
 h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.03em;margin:20px 0 16px;font-weight:800}
@@ -53,14 +53,15 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2
 .stats b{display:block;font-size:28px;font-weight:800;color:#fff;line-height:1.1}
 .stats span{font-size:13.5px;color:#9FB0D3}
 /* icon stack */
-.stack{position:relative;height:380px}
-.stack .ic{position:absolute;width:118px;height:118px;border-radius:30px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);animation:fl 6s ease-in-out infinite}
+.stack{position:relative;height:460px}
+.portrait{position:absolute;inset:0 30px 0 30px;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 6px rgba(232,181,74,.35)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stack .ic{position:absolute;z-index:2;width:74px;height:74px;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);animation:fl 6s ease-in-out infinite}
 .stack .ic img{width:100%;height:100%;object-fit:cover}
-.stack .ic:nth-child(1){top:10px;left:40px}
-.stack .ic:nth-child(2){top:40px;right:20px;animation-delay:-1.5s;width:132px;height:132px}
-.stack .ic:nth-child(3){top:190px;left:0;animation-delay:-3s;width:132px;height:132px}
-.stack .ic:nth-child(4){top:220px;right:60px;animation-delay:-4.5s}
-.stack .ic:nth-child(5){top:130px;left:160px;animation-delay:-2s;width:96px;height:96px;border-radius:26px}
+.stack .ic:nth-child(2){top:30px;left:0}
+.stack .ic:nth-child(3){top:170px;right:0;animation-delay:-1.5s}
+.stack .ic:nth-child(4){bottom:40px;left:0;animation-delay:-3s}
+.stack .ic:nth-child(5){bottom:0;right:10px;animation-delay:-4.5s}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @media(prefers-reduced-motion:reduce){.stack .ic{animation:none}.rev{opacity:1!important;transform:none!important}}
 /* sections */
@@ -94,8 +95,9 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:
 .shot img{width:100%;object-fit:cover;object-position:top}
 /* coming soon */
 .soon{background:linear-gradient(180deg,#EEF1F8,var(--bg))}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:980px){.grid2{grid-template-columns:1fr 1fr}}@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.badge.test{background:#DCFCE7;color:#166534}
 .sc{background:#fff;border:1.5px dashed #C9D1E4;border-radius:var(--r);padding:28px}
 .sc .top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .sc .top img,.sc .top svg{width:60px;height:60px;border-radius:16px;flex:none}
@@ -118,6 +120,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:
 .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 .vals{display:grid;gap:14px}
+.desk{margin-top:26px;border-radius:24px;box-shadow:0 18px 40px rgba(14,26,51,.18);width:100%}
 .val{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
 .val i{font-style:normal;font-size:24px;flex:none}
 .val b{display:block;margin-bottom:2px}
@@ -150,17 +153,17 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
   </div>
   <div class="stats">
    <div><b>3</b><span data-t="s1"></span></div>
-   <div><b>2</b><span data-t="s2"></span></div>
+   <div><b>3</b><span data-t="s2"></span></div>
    <div><b>220+</b><span data-t="s3"></span></div>
    <div><b><svg viewBox="0 0 30 20" width="36" height="24" style="border-radius:4px;vertical-align:-3px" aria-label="Egypt"><rect width="30" height="20" fill="#000"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#CE1126"/><circle cx="15" cy="10" r="1.9" fill="#C09300"/></svg></b><span data-t="s4"></span></div>
   </div>
  </div>
- <div class="stack" aria-hidden="true">
-  <div class="ic"><img src="assets/i-onco.webp" alt=""></div>
-  <div class="ic"><img src="assets/i-wasila.webp" alt=""></div>
-  <div class="ic"><img src="assets/i-editor.webp" alt=""></div>
-  <div class="ic"><img src="assets/i-ack.webp" alt=""></div>
-  <div class="ic"><img src="assets/i-medcalc.svg" alt=""></div>
+ <div class="stack">
+  <div class="portrait"><img src="assets/portrait.webp" alt="Dr. Tarek Heikal" width="640" height="954"></div>
+  <div class="ic" aria-hidden="true"><img src="assets/i-onco.webp" alt=""></div>
+  <div class="ic" aria-hidden="true"><img src="assets/i-wasila.webp" alt=""></div>
+  <div class="ic" aria-hidden="true"><img src="assets/i-editor.webp" alt=""></div>
+  <div class="ic" aria-hidden="true"><img src="assets/i-haris.svg" alt=""></div>
  </div>
 </div></section>
 
@@ -172,6 +175,11 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
 <section class="soon" id="soon"><div class="wrap">
  <div class="head rev"><div class="kick" data-t="c_kick"></div><h2 data-t="c_h"></h2><p class="sub" data-t="c_sub"></p></div>
  <div class="grid2">
+  <div class="sc rev">
+   <div class="top"><img src="assets/i-haris.svg" alt="Dr. Haris"><div><h3>Dr. Haris · د. حارس</h3><span class="badge test" data-t="test_b"></span></div></div>
+   <p data-t="haris"></p>
+   <a class="link wa-haris" target="_blank" rel="noopener"><span data-t="haris_l"></span> →</a>
+  </div>
   <div class="sc rev">
    <div class="top"><img src="assets/i-ack.webp" alt="Acute Care Kit"><div><h3>Acute Care Kit</h3><span class="badge" data-t="soon_b"></span></div></div>
    <p data-t="ack"></p>
@@ -194,7 +202,7 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
 </div></section>
 
 <section id="about"><div class="wrap about">
- <div class="rev"><div class="kick" data-t="b_kick"></div><h2 data-t="b_h"></h2><p class="sub" data-t="b_p1" style="margin-bottom:14px"></p><p class="sub" data-t="b_p2"></p></div>
+ <div class="rev"><div class="kick" data-t="b_kick"></div><h2 data-t="b_h"></h2><p class="sub" data-t="b_p1" style="margin-bottom:14px"></p><p class="sub" data-t="b_p2"></p><img class="desk" src="assets/desk.webp" alt="" loading="lazy" width="820" height="897"></div>
  <div class="vals rev" id="vals"></div>
 </div></section>
 
@@ -232,9 +240,9 @@ const T={
 en:{brand:'Dr. Tarek Heikal',n_apps:'Apps',n_soon:'Coming soon',n_kids:'Kids channel',n_about:'About',n_contact:'Contact',alt:'العربية',
  pill:'Physician · App developer · Made in Egypt',h1:'Dr. Tarek Heikal<br><em>Apps built by a doctor</em>',
  lead:'I am a physician and the director of an oncology center in Egypt. I design and build apps that help doctors at work – and useful apps for everyone.',
- cta1:'Explore my apps',cta2:'Message me on WhatsApp',s1:'apps live',s2:'coming soon',s3:'doctors use Smart Oncotools',s4:'Made in Egypt',
+ cta1:'Explore my apps',cta2:'Message me on WhatsApp',s1:'apps live',s2:'in development',s3:'doctors use Smart Oncotools',s4:'Made in Egypt',
  a_kick:'Available now',a_h:'My apps',a_sub:'Each app has its own page with features, screenshots and release notes.',
- c_kick:'In development',c_h:'Coming soon',c_sub:'The next apps in the family – for emergency teams and every medical specialty.',soon_b:'COMING SOON',
+ c_kick:'In development',c_h:'Coming soon',c_sub:'The next apps in the family – being tested and built right now.',soon_b:'COMING SOON',test_b:'IN TESTING',haris:'A security and privacy guard for Windows: firewall, intrusion monitoring, three levels of tracking protection and system clean-up – in Arabic and English. Currently being tested on several computers.',haris_l:'Join the testers',haris_wa:'Hello Dr. Tarek, I would like to test Dr. Haris.',
  ack:'A bedside emergency toolkit for ER, ICU, cardiology and triage teams: 67 ER guideline topics, blood gas, ECG, scores, drug calculators, ID & lab-report scanning and a full printable case report.',ack_l:'Try the web version now',
  mc:'Free clinical calculators for every specialty – fast, accurate and offline – plus lab normal and critical values. Arabic and English.',mc_l:'Tell me when it launches',
  mc_wa:'Hello Dr. Tarek, please tell me when Smart MedCalc launches.',wa_hi:'Hello Dr. Tarek, I visited tarekheikal.com and have a question.',
@@ -245,9 +253,9 @@ en:{brand:'Dr. Tarek Heikal',n_apps:'Apps',n_soon:'Coming soon',n_kids:'Kids cha
 ar:{brand:'د. طارق هيكل',n_apps:'التطبيقات',n_soon:'قريباً',n_kids:'قناة الأطفال',n_about:'من أنا',n_contact:'تواصل',alt:'English',
  pill:'طبيب · مطوّر تطبيقات · صُنع في مصر',h1:'د. طارق هيكل<br><em>تطبيقات صمّمها طبيب</em>',
  lead:'أنا طبيب ومدير مركز للأورام في مصر. أصمّم وأطوّر تطبيقات تساعد الأطباء في عملهم – وتطبيقات مفيدة لكل الناس.',
- cta1:'اكتشف تطبيقاتي',cta2:'راسلني على واتساب',s1:'تطبيقات متاحة',s2:'قريباً',s3:'طبيباً يستخدمون Smart Oncotools',s4:'صُنع في مصر',
+ cta1:'اكتشف تطبيقاتي',cta2:'راسلني على واتساب',s1:'تطبيقات متاحة',s2:'قيد التطوير',s3:'طبيباً يستخدمون Smart Oncotools',s4:'صُنع في مصر',
  a_kick:'متاحة الآن',a_h:'تطبيقاتي',a_sub:'لكل تطبيق صفحة خاصة بالمميزات والصور وسجل التحديثات.',
- c_kick:'قيد التطوير',c_h:'قريباً',c_sub:'التطبيقات القادمة في العائلة – لفرق الطوارئ ولكل التخصصات الطبية.',soon_b:'قريباً',
+ c_kick:'قيد التطوير',c_h:'قريباً',c_sub:'التطبيقات القادمة في العائلة – قيد التجربة والتطوير الآن.',soon_b:'قريباً',test_b:'تحت التجربة',haris:'حارس الأمان والخصوصية لويندوز: جدار حماية، مراقبة محاولات الاختراق، ثلاث مستويات للحماية من التتبّع وتنظيف النظام – بالعربية والإنجليزية. يتم تجربته الآن على عدة أجهزة.',haris_l:'انضم للمجرّبين',haris_wa:'السلام عليكم د. طارق، عايز أجرّب برنامج د. حارس.',
  ack:'حقيبة الطوارئ بجانب السرير لفرق الطوارئ والرعاية المركزة والقلب والفرز: 67 حالة طوارئ بأحدث الإرشادات، غازات الدم، ECG، المقاييس، حاسبات الأدوية، قراءة البطاقة والتحاليل، وتقرير حالة كامل للطباعة.',ack_l:'جرّب نسخة الويب الآن',
  mc:'حاسبات طبية مجانية لكل التخصصات – سريعة ودقيقة وبدون إنترنت – مع القيم الطبيعية والحرجة للتحاليل. بالعربية والإنجليزية.',mc_l:'بلّغني عند الإطلاق',
  mc_wa:'السلام عليكم د. طارق، بلّغني لما Smart MedCalc ينزل.',wa_hi:'السلام عليكم د. طارق، زرت موقع tarekheikal.com وعندي سؤال.',
@@ -265,6 +273,7 @@ function render(l){
  document.getElementById('appList').innerHTML=APPS.map(a=>{const x=a[l];return `<article class="app rev in" style="--c:${a.c}"><div><div class="top"><img src="${a.icon}" alt="${esc(a.name)}" width="68" height="68"><div><h3>${esc(a.name)}</h3><span class="tag">${esc(x.tag)}</span></div></div><p>${esc(x.p)}</p><ul>${x.L.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="chips">${x.C.map((c,i)=>`<span class="chip${i===0?' ok':''}">${esc(c)}</span>`).join('')}</div><a class="go" href="${a.url}">${esc(x.go)} ${ARROW}</a></div><div class="shot"><img src="${a.shot}" alt="" loading="lazy"></div></article>`}).join('');
  document.getElementById('vals').innerHTML=VALS[l].map(v=>`<div class="val"><i>${v[0]}</i><div><b>${esc(v[1])}</b><span>${esc(v[2])}</span></div></div>`).join('');
  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.wa_hi));
+ document.querySelector('.wa-haris').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.haris_wa);
  document.querySelector('.wa-mc').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.mc_wa);
  const yb=document.getElementById('ytBtn');
  if(YT){yb.href=YT;yb.querySelector('span').textContent=t.k_btn;yb.style.opacity=1;yb.style.pointerEvents=''}
