@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarek Heikal Art Gallery</title>
+<meta name="description" content="Fine-art photography by Dr. Tarek Heikal – Damietta, Lake Manzala, the Nile and the people of Egypt.">
+<meta property="og:title" content="Tarek Heikal Art Gallery">
+<meta property="og:description" content="Fine-art photography from Damietta and Egypt by Dr. Tarek Heikal.">
+<meta property="og:image" content="photos/full/top-13.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;600&family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--bg2:#151518;--ink:#f1ede6;--mut:#a39d93;--gold:#c9a45c;--line:rgba(255,255,255,.09)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#0d0d0f}}
+:root[data-theme="light"]{--bg:#0d0d0f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Cairo",system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+[lang=ar] body{font-family:"Cairo","Inter",sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.serif{font-family:"Cormorant Garamond",serif}
+[lang=ar] .serif{font-family:"Amiri",serif}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:24px;padding:18px 32px;transition:background .3s,padding .3s}
+.nav.solid{background:rgba(13,13,15,.88);backdrop-filter:blur(10px);padding:12px 32px;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;letter-spacing:.02em;white-space:nowrap}
+.brand b{color:var(--gold);font-weight:600}
+.links{display:flex;gap:26px;margin-inline-start:auto;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:#d8d2c8}
+[lang=ar] .links{letter-spacing:0;font-size:15px}
+.links a:hover{color:var(--gold)}
+.lang{border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--ink);border-radius:999px;padding:7px 15px;font:inherit;font-size:13px;cursor:pointer}
+.lang:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:760px){.links{display:none}.nav,.nav.solid{padding:12px 16px}}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none;transform:none}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(13,13,15,1) 100%)}
+.hero .cap{position:absolute;z-index:2;inset:auto 0 9vh 0;text-align:center;padding:0 16px}
+.hero .kick{font-size:12.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+[lang=ar] .hero .kick{letter-spacing:.05em;font-size:16px}
+.hero h1{font-size:clamp(44px,8vw,104px);font-weight:500;line-height:1;margin:14px 0 12px;letter-spacing:.01em}
+.hero p{max-width:620px;margin:0 auto;color:#e2ddd3;font-size:clamp(15px,1.8vw,18px);line-height:1.8}
+.scroll{display:inline-block;margin-top:28px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#cfc8bc;border-bottom:1px solid var(--gold);padding-bottom:4px}
+[lang=ar] .scroll{letter-spacing:0;font-size:14px}
+
+/* sections */
+.wrap{max-width:1500px;margin:0 auto;padding:0 32px}
+@media(max-width:760px){.wrap{padding:0 16px}}
+section{padding:90px 0}
+.sh{display:flex;flex-wrap:wrap;align-items:end;gap:18px;margin-bottom:30px}
+.sh h2{font-size:clamp(34px,4.6vw,56px);font-weight:500;margin:0;line-height:1.05}
+.sh .k{display:block;font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+[lang=ar] .sh .k{letter-spacing:0;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto}
+.tab{background:transparent;border:1px solid var(--line);color:#d6d0c6;border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer;transition:all .2s}
+.tab:hover{border-color:rgba(201,164,92,.6)}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#16130d;font-weight:600}
+.tab small{opacity:.65;margin-inline-start:6px}
+
+/* masonry */
+.grid{columns:4 300px;column-gap:14px}
+.ph{break-inside:avoid;margin:0 0 14px;position:relative;cursor:zoom-in;overflow:hidden;border-radius:4px;background:var(--bg2)}
+.ph img{width:100%;height:auto;transition:transform .6s ease,filter .4s;opacity:0}
+.ph img.ld{opacity:1;transition:opacity .6s,transform .6s ease,filter .4s}
+.ph:hover img{transform:scale(1.035);filter:brightness(1.06)}
+.ph:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);pointer-events:none}
+.ph:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* featured strip */
+.quote{text-align:center;padding:70px 16px;border-block:1px solid var(--line);background:radial-gradient(800px 260px at 50% 0,rgba(201,164,92,.10),transparent 70%)}
+.quote p{font-size:clamp(24px,3.4vw,40px);max-width:900px;margin:0 auto;line-height:1.35;font-style:italic}
+[lang=ar] .quote p{font-style:normal}
+.quote span{display:block;margin-top:16px;color:var(--gold);font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+[lang=ar] .quote span{letter-spacing:0;font-size:15px}
+
+/* exhibition */
+.expo{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.expo{grid-template-columns:1fr}}
+.expo-imgs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.expo-imgs .ph{margin:0;aspect-ratio:4/3}
+.expo-imgs .ph img{height:100%;object-fit:cover}
+.expo-imgs .ph:nth-child(1){grid-column:span 6;aspect-ratio:16/8}
+.expo-imgs .ph:nth-child(n+2){grid-column:span 3}
+.expo-imgs .ph:nth-child(n+4){grid-column:span 3}
+.expo h3,.about h3{font-size:clamp(30px,3.6vw,46px);font-weight:500;margin:6px 0 14px;line-height:1.1}
+.txt{color:#cfc9bf;font-size:16.5px;line-height:1.9}
+
+/* about */
+.about{display:grid;grid-template-columns:auto 1fr;gap:46px;align-items:center}
+@media(max-width:760px){.about{grid-template-columns:1fr;text-align:center}.about .av{margin:0 auto}}
+.av{width:210px;height:210px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--gold),0 0 0 9px var(--bg),0 0 0 10px rgba(201,164,92,.45)}
+.av img{width:100%;height:100%;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:22px}
+@media(max-width:760px){.facts{justify-content:center}}
+.facts b{display:block;font-size:34px;color:var(--gold);font-weight:500}
+.facts span{font-size:13px;color:var(--mut);letter-spacing:.08em}
+
+/* contact */
+.contact{text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:15px;transition:all .2s}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,#d9b56a,#b98c3e);color:#16130d;border-color:transparent;font-weight:600;box-shadow:0 10px 30px rgba(201,164,92,.25)}
+.btn.gold:hover{color:#16130d;filter:brightness(1.06)}
+.btn svg{width:18px;height:18px}
+footer{padding:40px 16px 50px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:#d6d0c6;border-bottom:1px solid rgba(201,164,92,.5)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,6,7,.97);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:94vw;max-height:88vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6);user-select:none}
+.lb button{position:absolute;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{border-color:var(--gold);color:var(--gold)}
+.lb .x{top:18px;inset-inline-end:18px}
+.lb .pv{left:18px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:18px;top:50%;transform:translateY(-50%)}
+.lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;color:#bdb6aa;letter-spacing:.15em}
+@media(max-width:600px){.lb .pv,.lb .nx{top:auto;bottom:12px;transform:none}.lb .ct{bottom:28px}}
+.copy{font-size:12px;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+ <a class="brand serif" href="#top">Tarek <b>Heikal</b></a>
+ <nav class="links"><a href="#gallery" data-t="n1"></a><a href="#exhibition" data-t="n2"></a><a href="#about" data-t="n3"></a><a href="#contact" data-t="n4"></a></nav>
+ <button class="lang" id="lang" type="button"></button>
+</header>
+
+<div class="hero" id="top">
+ <img src="photos/full/top-13.jpg" alt="Sailboats at sunset on Lake Manzala, Damietta" fetchpriority="high">
+ <div class="cap">
+  <div class="kick" data-t="h_k"></div>
+  <h1 class="serif">Tarek Heikal</h1>
+  <p data-t="h_p"></p>
+  <a class="scroll" href="#gallery" data-t="h_s"></a>
+ </div>
+</div>
+
+<section id="gallery"><div class="wrap">
+ <div class="sh">
+  <div><span class="k" data-t="g_k"></span><h2 class="serif" data-t="g_h"></h2></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+ </div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<div class="quote"><p class="serif" data-t="q"></p><span data-t="q_by"></span></div>
+
+<section id="exhibition"><div class="wrap expo">
+ <div class="expo-imgs" id="expo"></div>
+ <div>
+  <span class="k" style="color:var(--gold);font-size:13px;letter-spacing:.3em;text-transform:uppercase" data-t="e_k"></span>
+  <h3 class="serif" data-t="e_h"></h3>
+  <p class="txt" data-t="e_p"></p>
+ </div>
+</div></section>
+
+<section id="about" style="padding-top:20px"><div class="wrap about">
+ <div class="av"><img src="photos/avatar.webp" alt="Dr. Tarek Heikal" loading="lazy"></div>
+ <div>
+  <span class="k" style="color:var(--gold);font-size:13px;letter-spacing:.3em;text-transform:uppercase" data-t="a_k"></span>
+  <h3 class="serif" data-t="a_h"></h3>
+  <p class="txt" data-t="a_p"></p>
+  <div class="facts">
+   <div><b class="serif">Damietta</b><span data-t="f1"></span></div>
+   <div><b class="serif">Canon</b><span data-t="f2"></span></div>
+   <div><b class="serif" id="cnt">100+</b><span data-t="f3"></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="contact" class="contact" style="padding-top:30px"><div class="wrap">
+ <span class="k" style="color:var(--gold);font-size:13px;letter-spacing:.3em;text-transform:uppercase" data-t="c_k"></span>
+ <h3 class="serif" style="font-size:clamp(30px,4vw,48px);font-weight:500;margin:8px 0 10px" data-t="c_h"></h3>
+ <p class="txt" style="max-width:620px;margin:0 auto" data-t="c_p"></p>
+ <div class="btns">
+  <a class="btn gold" href="mailto:Tariq.m.heikal@gmail.com?subject=Tarek%20Heikal%20Art%20Gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-t="c_mail"></span></a>
+  <a class="btn" href="https://www.instagram.com/tarekheikal/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@tarekheikal</a>
+  <a class="btn" href="https://www.facebook.com/TarekArtsGallery/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z"/></svg>Tarek Heikal Art Gallery</a>
+ </div>
+ <p class="copy" data-t="c_copy"></p>
+</div></section>
+
+<footer><span data-t="ft"></span> · <a href="https://tarekheikal.com/" data-t="ft_l"></a></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <img id="lbi" alt="">
+ <button class="x" id="lbx" aria-label="Close">✕</button>
+ <button class="pv" id="lbp" aria-label="Previous">‹</button>
+ <button class="nx" id="lbn" aria-label="Next">›</button>
+ <div class="ct" id="lbc"></div>
+</div>
+
+<script>
+const PHOTOS=[{"id":"top-01","set":"top","w":1200,"h":1800},{"id":"top-02","set":"top","w":1800,"h":1200},{"id":"top-03","set":"top","w":1800,"h":1200},{"id":"top-04","set":"top","w":1200,"h":1800},{"id":"top-05","set":"top","w":1800,"h":1200},{"id":"top-06","set":"top","w":1800,"h":1199},{"id":"top-07","set":"top","w":1800,"h":1200},{"id":"top-08","set":"top","w":1800,"h":1199},{"id":"top-09","set":"top","w":1200,"h":1800},{"id":"top-10","set":"top","w":1200,"h":1800},{"id":"top-11","set":"top","w":1800,"h":1196},{"id":"top-12","set":"top","w":1200,"h":1800},{"id":"top-13","set":"top","w":1800,"h":1200},{"id":"top-14","set":"top","w":1800,"h":1200},{"id":"top-15","set":"top","w":1191,"h":1800},{"id":"top-16","set":"top","w":1800,"h":1200},{"id":"top-17","set":"top","w":1200,"h":1800},{"id":"top-18","set":"top","w":1800,"h":1200},{"id":"top-19","set":"top","w":1800,"h":1200},{"id":"top-20","set":"top","w":1200,"h":1800},{"id":"top-21","set":"top","w":1205,"h":1800},{"id":"top-22","set":"top","w":1800,"h":1204},{"id":"top-23","set":"top","w":1800,"h":1185},{"id":"top-24","set":"top","w":1800,"h":1200},{"id":"y2025-01","set":"y2025","w":960,"h":720},{"id":"y2025-02","set":"y2025","w":1350,"h":1800},{"id":"y2025-03","set":"y2025","w":1800,"h":1516},{"id":"y2025-04","set":"y2025","w":1800,"h":1200},{"id":"y2025-05","set":"y2025","w":1800,"h":1332},{"id":"y2025-06","set":"y2025","w":1800,"h":1200},{"id":"y2025-07","set":"y2025","w":1200,"h":1800},{"id":"y2025-08","set":"y2025","w":1800,"h":1200},{"id":"y2025-09","set":"y2025","w":1800,"h":1200},{"id":"y2025-10","set":"y2025","w":1211,"h":1800},{"id":"y2025-11","set":"y2025","w":1800,"h":1200},{"id":"y2025-12","set":"y2025","w":1313,"h":1800},{"id":"y2025-13","set":"y2025","w":1800,"h":1200},{"id":"y2025-14","set":"y2025","w":1800,"h":1200},{"id":"y2025-15","set":"y2025","w":1350,"h":1800},{"id":"y2025-16","set":"y2025","w":1800,"h":1313},{"id":"y2025-17","set":"y2025","w":1800,"h":1187},{"id":"y2025-18","set":"y2025","w":1800,"h":1414},{"id":"y2025-19","set":"y2025","w":1350,"h":1800},{"id":"y2025-20","set":"y2025","w":1800,"h":1350},{"id":"y2025-21","set":"y2025","w":1800,"h":1500},{"id":"y2025-22","set":"y2025","w":1620,"h":1080},{"id":"y2025-23","set":"y2025","w":1408,"h":768},{"id":"y2025-24","set":"y2025","w":1261,"h":1800},{"id":"y2025-25","set":"y2025","w":1800,"h":1350},{"id":"y2025-26","set":"y2025","w":1800,"h":1350},{"id":"y2025-27","set":"y2025","w":1800,"h":1350},{"id":"y2025-28","set":"y2025","w":1080,"h":720},{"id":"y2025-29","set":"y2025","w":1800,"h":1350},{"id":"y2025-30","set":"y2025","w":1800,"h":1797},{"id":"y2025-31","set":"y2025","w":1350,"h":1800},{"id":"y2025-32","set":"y2025","w":1470,"h":1800},{"id":"y2025-33","set":"y2025","w":1800,"h":817},{"id":"y2025-34","set":"y2025","w":1332,"h":1800},{"id":"y2025-35","set":"y2025","w":1371,"h":1800},{"id":"y2025-36","set":"y2025","w":1350,"h":1800},{"id":"y2025-37","set":"y2025","w":1350,"h":1800},{"id":"y2025-38","set":"y2025","w":1800,"h":1403},{"id":"y2021-01","set":"y2021","w":1200,"h":1800},{"id":"y2021-02","set":"y2021","w":1800,"h":1200},{"id":"y2021-03","set":"y2021","w":1200,"h":1800},{"id":"y2021-04","set":"y2021","w":1800,"h":1200},{"id":"y2021-05","set":"y2021","w":1200,"h":1800},{"id":"y2021-06","set":"y2021","w":1200,"h":1800},{"id":"y2021-07","set":"y2021","w":1800,"h":1200},{"id":"y2021-08","set":"y2021","w":1800,"h":1200},{"id":"y2021-09","set":"y2021","w":1800,"h":1200},{"id":"y2021-10","set":"y2021","w":1200,"h":1800},{"id":"y2021-11","set":"y2021","w":1200,"h":1800},{"id":"y2021-12","set":"y2021","w":1200,"h":1800},{"id":"y2021-13","set":"y2021","w":1800,"h":1200},{"id":"y2021-14","set":"y2021","w":1800,"h":1200},{"id":"y2021-15","set":"y2021","w":1800,"h":1200},{"id":"y2021-16","set":"y2021","w":1800,"h":1200},{"id":"y2021-17","set":"y2021","w":1200,"h":1800},{"id":"y2021-18","set":"y2021","w":1200,"h":1800},{"id":"y2021-19","set":"y2021","w":1200,"h":1800},{"id":"y2021-20","set":"y2021","w":1800,"h":1200},{"id":"y2021-21","set":"y2021","w":1200,"h":1800},{"id":"y2021-22","set":"y2021","w":1200,"h":1800},{"id":"y2021-23","set":"y2021","w":1200,"h":1800},{"id":"y2021-24","set":"y2021","w":1350,"h":1800},{"id":"y2021-25","set":"y2021","w":1800,"h":1200},{"id":"y2021-26","set":"y2021","w":1200,"h":1800},{"id":"y2021-27","set":"y2021","w":1350,"h":1800},{"id":"y2021-28","set":"y2021","w":1800,"h":1200},{"id":"y2021-29","set":"y2021","w":1800,"h":1200},{"id":"y2021-30","set":"y2021","w":1800,"h":1200},{"id":"y2021-31","set":"y2021","w":1800,"h":1200},{"id":"y2021-32","set":"y2021","w":1800,"h":1200},{"id":"y2021-33","set":"y2021","w":1800,"h":1200},{"id":"y2021-34","set":"y2021","w":1800,"h":1200},{"id":"y2021-35","set":"y2021","w":1800,"h":1200},{"id":"y2021-36","set":"y2021","w":1800,"h":1200},{"id":"y2021-37","set":"y2021","w":1199,"h":1800},{"id":"y2021-38","set":"y2021","w":1800,"h":1200},{"id":"expo-01","set":"expo","w":1800,"h":1350},{"id":"expo-03","set":"expo","w":1800,"h":1200},{"id":"expo-05","set":"expo","w":1800,"h":1200},{"id":"expo-08","set":"expo","w":1800,"h":1200},{"id":"expo-12","set":"expo","w":1800,"h":1200}];
+const SETS=['all','top','y2025','y2021'];
+const T={
+en:{n1:'Gallery',n2:'Exhibition',n3:'About',n4:'Contact',alt:'العربية',
+ h_k:'Fine-art photography',h_p:'Light, water and the faces of Egypt – from the shores of Damietta and Lake Manzala to the Nile and beyond.',h_s:'Enter the gallery',
+ g_k:'Selected works',g_h:'The Collection',all:'All',top:'Signature works',y2025:'2025',y2021:'2021',
+ q:'Damietta · Lake Manzala · The Nile · The people of Egypt',q_by:'Places and faces I love',
+ e_k:'Exhibition · 2024',e_h:'On the Damietta Corniche',e_p:'Moments from the November 2024 open-air photography exhibition on the Damietta Corniche – a celebration of the city, its sea, its lake and its people, shared with a wonderful audience.',
+ a_k:'The photographer',a_h:'Dr. Tarek Heikal',a_p:'A physician by profession and a photographer by passion. For years I have walked the streets, harbours and lakes of Damietta with my camera, and my work has been shown in many exhibitions and has won art awards. I also love drawing and artistic design.',
+ f1:'Home & muse',f2:'Camera of choice',f3:'Works in this gallery',
+ c_k:'Get in touch',c_h:'Prints, exhibitions & collaborations',c_p:'For prints, licensing, exhibitions or photography lectures, I would be glad to hear from you.',c_mail:'Email me',
+ c_copy:'All photographs © Tarek Heikal. Please do not use without permission.',ft:'© 2026 Tarek Heikal Art Gallery',ft_l:'My apps & projects'},
+ar:{n1:'الأعمال',n2:'المعارض',n3:'عنّي',n4:'تواصل',alt:'English',
+ h_k:'فن التصوير الفوتوغرافي',h_p:'الضوء والماء ووجوه مصر – من شواطئ دمياط وبحيرة المنزلة إلى النيل وما بعده.',h_s:'شاهد الأعمال',
+ g_k:'أعمال مختارة',g_h:'المجموعة',all:'الكل',top:'أعمال مميزة',y2025:'2025',y2021:'2021',
+ q:'دمياط · بحيرة المنزلة · النيل · ناس مصر',q_by:'أماكن ووجوه أحبها',
+ e_k:'معرض · 2024',e_h:'على كورنيش دمياط',e_p:'لقطات من معرض التصوير المفتوح على كورنيش دمياط في نوفمبر 2024 – احتفاءً بالمدينة وبحرها وبحيرتها وناسها، مع جمهور رائع.',
+ a_k:'المصوّر',a_h:'د. طارق هيكل',a_p:'طبيب بالمهنة ومصوّر بالشغف. أتجوّل منذ سنوات بكاميرتي في شوارع دمياط ومراسيها وبحيراتها، وشاركت أعمالي في العديد من المعارض وفازت بجوائز فنية. وأهوى أيضاً الرسم والتصميم الفني.',
+ f1:'المدينة والإلهام',f2:'كاميرتي',f3:'عملاً في هذا المعرض',
+ c_k:'تواصل',c_h:'طباعة ومعارض وتعاون',c_p:'لطلب نسخ مطبوعة أو ترخيص الصور أو المعارض أو محاضرات التصوير، يسعدني تواصلك.',c_mail:'راسلني',
+ c_copy:'جميع الصور © طارق هيكل. يُرجى عدم استخدامها بدون إذن.',ft:'© 2026 معرض طارق هيكل الفني',ft_l:'تطبيقاتي ومشروعاتي'}};
+let L='ar';try{L=localStorage.getItem('glang')||((navigator.language||'').slice(0,2)==='ar'?'ar':'en')}catch(e){}
+let cur='all',view=[],idx=0;
+const $=s=>document.querySelector(s);
+const works=PHOTOS.filter(p=>p.set!=='expo');
+function card(p,i,list){const a=document.createElement('a');a.className='ph';a.href='photos/full/'+p.id+'.jpg';a.dataset.i=i;
+ a.innerHTML=`<img src="photos/thumb/${p.id}.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt="Photograph by Tarek Heikal">`;
+ const im=a.firstChild;im.onload=()=>im.classList.add('ld');if(im.complete)im.classList.add('ld');
+ a.onclick=e=>{e.preventDefault();openLB(list,i)};return a}
+function drawGrid(){const g=$('#grid');g.innerHTML='';view=cur==='all'?works:works.filter(p=>p.set===cur);view.forEach((p,i)=>g.appendChild(card(p,i,view)))}
+function drawTabs(){const t=T[L];$('#tabs').innerHTML=SETS.map(s=>{const n=s==='all'?works.length:works.filter(p=>p.set===s).length;return `<button class="tab${s===cur?' on':''}" role="tab" aria-selected="${s===cur}" data-s="${s}">${t[s]} <small>${n}</small></button>`}).join('');
+ $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.s;drawTabs();drawGrid()})}
+function render(l){L=l;const t=T[l];document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t]!=null)e.textContent=t[e.dataset.t]});
+ $('#lang').textContent=t.alt;drawTabs();try{localStorage.setItem('glang',l)}catch(e){}}
+// lightbox
+let lbList=[];
+function openLB(list,i){lbList=list;idx=i;show();$('#lb').classList.add('open');document.body.style.overflow='hidden';$('#lbx').focus()}
+function show(){const p=lbList[idx];$('#lbi').src='photos/full/'+p.id+'.jpg';$('#lbc').textContent=(idx+1)+' / '+lbList.length;
+ const n=lbList[(idx+1)%lbList.length];if(n){const pre=new Image();pre.src='photos/full/'+n.id+'.jpg'}}
+function step(d){idx=(idx+d+lbList.length)%lbList.length;show()}
+function closeLB(){$('#lb').classList.remove('open');document.body.style.overflow=''}
+$('#lbx').onclick=closeLB;$('#lbn').onclick=()=>step(1);$('#lbp').onclick=()=>step(-1);
+$('#lb').onclick=e=>{if(e.target.id==='lb')closeLB()};
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let sx=null;$('#lb').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+$('#lb').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1);sx=null});
+// exhibition
+const ex=PHOTOS.filter(p=>p.set==='expo');ex.forEach((p,i)=>$('#expo').appendChild(card(p,i,ex)));
+$('#cnt').textContent=works.length;
+// nav
+const nav=$('#nav');const onS=()=>nav.classList.toggle('solid',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
+$('#lang').onclick=()=>render(L==='ar'?'en':'ar');
+render(L);drawGrid();
+</script>
+</body>
+</html>
