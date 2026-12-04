@@ -103,6 +103,35 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:
 .badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:#FFF2D6;color:#9A6512;margin-top:4px}
 .sc p{color:#33405E;margin:0 0 16px}
 .sc .link{font-weight:700;color:#1D4ED8;display:inline-flex;gap:6px;align-items:center}
+/* smart medsummary spotlight */
+.ms{background:linear-gradient(135deg,#081634 0,#0F2554 55%,#0F6B57 100%);color:#fff;border-radius:30px;padding:46px;position:relative;overflow:hidden;box-shadow:0 24px 60px rgba(8,22,52,.28)}
+.ms:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;inset-inline-end:-140px;top:-160px;background:radial-gradient(circle,rgba(232,181,74,.28),transparent 70%)}
+.ms>*{position:relative}
+.ms .kick{color:var(--gold2)}.ms h2{color:#fff;margin-bottom:6px}.ms .sub{color:#C9D3EA}
+.ms-badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;padding:6px 13px;border-radius:999px;background:linear-gradient(135deg,var(--gold),#D99A2B);color:var(--navy);box-shadow:0 6px 16px rgba(232,181,74,.35);margin-bottom:14px}
+.ms-badge i{width:8px;height:8px;border-radius:50%;background:var(--navy);animation:mspulse 1.6s infinite}
+@keyframes mspulse{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.ms-badge i{animation:none}}
+.ms-top{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:start}
+@media(max-width:900px){.ms-top{grid-template-columns:1fr}.ms{padding:30px 22px}}
+.ms-exams{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px;direction:ltr}
+[dir=rtl] .ms-exams{justify-content:flex-end}
+.ms-exams span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.ms-exams span.hot{background:linear-gradient(135deg,#0F8A6A,#2CC39A);border-color:transparent;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.ms-feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+@media(max-width:560px){.ms-feat{grid-template-columns:1fr}}
+.ms-feat div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px}
+.ms-feat b{display:block;font-size:15px;margin-bottom:3px}.ms-feat span{font-size:13.5px;color:#C9D3EA}
+.ms .btn.red{background:linear-gradient(135deg,#C0392B,#EF6B5B);color:#fff;box-shadow:0 10px 26px rgba(192,57,43,.35)}
+.msq{background:#fff;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.25);direction:ltr;text-align:left}
+.msq .qt{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:8px;color:#fff;background:linear-gradient(135deg,var(--navy),#1D4F9C);margin-bottom:10px}
+.msq p{font-size:14.5px;margin:0 0 10px;line-height:1.6}
+.msq button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:7px 0;cursor:pointer;transition:background .15s}
+.msq button:hover{background:#EEF1F8}
+.msq button.ok{background:linear-gradient(135deg,#0F8A6A,#2CC39A);color:#fff;border-color:transparent}
+.msq button.no{background:linear-gradient(135deg,#C0392B,#EF6B5B);color:#fff;border-color:transparent}
+.msq .ex{display:none;font-size:13.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;margin-top:8px}
+.msq .ex.show{display:block}.msq small{display:block;color:var(--mut);margin-top:8px;font-size:12px}
+.ms-note{font-size:12.5px;color:#9FB0D0;margin:18px 0 0}
 /* kids */
 .kids{background:linear-gradient(135deg,#FFE7EF 0,#FFF4D6 50%,#E2F3FF 100%);border-radius:30px;padding:46px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;position:relative;overflow:hidden}
 .kids:before,.kids:after{content:"";position:absolute;border-radius:50%;opacity:.5}
@@ -141,7 +170,7 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
 <body>
 <header class="nav"><div class="wrap">
  <a class="brand" href="#top"><span class="mono">TH</span><span data-t="brand"></span></a>
- <nav class="links"><a href="#apps" data-t="n_apps"></a><a href="#soon" data-t="n_soon"></a><a href="#kids" data-t="n_kids"></a><a href="#about" data-t="n_about"></a><a href="#contact" data-t="n_contact"></a></nav>
+ <nav class="links"><a href="#apps" data-t="n_apps"></a><a href="#soon" data-t="n_soon"></a><a href="#medsummary">MedSummary</a><a href="#kids" data-t="n_kids"></a><a href="#about" data-t="n_about"></a><a href="#contact" data-t="n_contact"></a></nav>
  <button class="lang" id="lang" type="button"></button>
 </div></header>
 
@@ -157,7 +186,7 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
   <div class="stats">
    <div><b>28</b><span data-t="s0"></span></div>
    <div><b>3</b><span data-t="s1"></span></div>
-   <div><b>3</b><span data-t="s2"></span></div>
+   <div><b>4</b><span data-t="s2"></span></div>
    <div><b>220+</b><span data-t="s3"></span></div>
    <div><b><svg viewBox="0 0 30 20" width="36" height="24" style="border-radius:4px;vertical-align:-3px" aria-label="Egypt"><rect width="30" height="20" fill="#000"/><rect width="30" height="13.33" fill="#fff"/><rect width="30" height="6.67" fill="#CE1126"/><circle cx="15" cy="10" r="1.9" fill="#C09300"/></svg></b><span data-t="s4"></span></div>
   </div>
@@ -187,6 +216,38 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
    <p data-t="mc"></p>
    <a class="link wa-mc" target="_blank" rel="noopener"><span data-t="mc_l"></span> →</a>
   </div>
+ </div>
+</div></section>
+
+<section id="medsummary" style="padding-top:20px"><div class="wrap">
+ <div class="ms rev">
+  <div class="ms-top">
+   <div>
+    <span class="ms-badge"><i></i><span data-t="ms_badge"></span></span>
+    <div class="kick" data-t="ms_kick"></div>
+    <h2>Smart MedSummary</h2>
+    <p class="sub" data-t="ms_sub"></p>
+    <div class="ms-exams" aria-label="Exams"><span class="hot">SMLE</span><span class="hot">DHA</span><span class="hot">DOH</span><span class="hot">MOHAP</span><span>QCHP</span><span>Egyptian Fellowship</span><span>EDN</span><span>PLAB</span><span>MRCP</span><span>USMLE</span></div>
+    <div class="ms-feat">
+     <div><b data-t="ms_f1"></b><span data-t="ms_f1s"></span></div>
+     <div><b data-t="ms_f2"></b><span data-t="ms_f2s"></span></div>
+     <div><b data-t="ms_f3"></b><span data-t="ms_f3s"></span></div>
+     <div><b data-t="ms_f4"></b><span data-t="ms_f4s"></span></div>
+    </div>
+    <div class="btns"><a class="btn red wa-ms" target="_blank" rel="noopener"><span data-t="ms_cta"></span></a></div>
+   </div>
+   <div class="msq" id="msq">
+    <span class="qt">Sample · Oncology · SMLE / DHA</span>
+    <p>A 63-year-old heavy smoker has a central cavitating lung mass, confusion and constipation. Adjusted calcium is 3.25 mmol/L (13.0 mg/dL) with a low PTH. Which tumour type is most likely?</p>
+    <button type="button">Small cell carcinoma</button>
+    <button type="button" data-ok="1">Squamous cell carcinoma</button>
+    <button type="button">Adenocarcinoma</button>
+    <button type="button">Carcinoid tumour</button>
+    <div class="ex">✅ <b>Squamous cell carcinoma.</b> Central cavitating tumour + PTH-independent hypercalcaemia → PTHrP secretion. Small cell causes SIADH and ectopic ACTH, not PTHrP hypercalcaemia.</div>
+    <small data-t="ms_try" dir="auto"></small>
+   </div>
+  </div>
+  <p class="ms-note" data-t="ms_note"></p>
  </div>
 </div></section>
 
@@ -247,6 +308,10 @@ en:{brand:'Dr. Tarek Heikal',n_apps:'Apps',n_soon:'Coming soon',n_kids:'Kids cha
  k_kick:'Our children’s channel on YouTube',k_h:'Hekayat Men Nour · حكايات من نور',k_sub:'Stories of the Prophets for children, told in a fun and engaging way. Subscribe and watch with your kids.',k_btn:'Watch on YouTube',k_soon:'Channel link coming soon',
  b_kick:'About me',b_h:'A doctor who builds apps',b_p1:'I am Dr. Tarek Mohamed Heikal, director of an oncology center in Egypt, and I have worked in oncology for about 28 years. My apps grow out of that experience: practical tools that save doctors time and support better decisions at the bedside.',
  b_p2:'Beyond medicine, I am a photographer with many exhibitions and art awards to my name. I love drawing and artistic design, and I design software and websites – from a Quran companion to an AI photo editor – and produce videos for children.',
+ ms_badge:'COMING SOON',ms_kick:'For medical licensing exams',ms_sub:'Organised disease summaries for every specialty, built on the latest international guidelines – with clear differential diagnosis tables and original exam-style questions. From a doctor, for doctors.',
+ ms_f1:'Latest guidelines',ms_f1s:'Every topic cites its guideline and year: NICE, ESMO, EASL, ADA…',ms_f2:'Real exam formats',ms_f2s:'Single best answer, EXCEPT, select-all and 5-question patient cases – every option explained.',
+ ms_f3:'SI and US units',ms_f3s:'Gulf and Egyptian exams use both, so the app shows the units you need.',ms_f4:'Arabic · English · Français',ms_f4s:'Three languages and an easy-on-the-eyes dark mode.',
+ ms_cta:'Tell me when it launches',ms_wa:'Hello Dr. Tarek, please tell me when Smart MedSummary launches. I am preparing for: ',ms_try:'Try it: tap an answer.',ms_note:'For educational purposes only; not a substitute for clinical judgment.',
  ct_h:'Let’s talk',ct_sub:'Questions, subscriptions, feedback or collaboration – I would be happy to hear from you.',ft:'© 2026 Dr. Tarek Heikal'},
 ar:{brand:'د. طارق هيكل',n_apps:'التطبيقات',n_soon:'قريباً',n_kids:'قناة الأطفال',n_about:'من أنا',n_contact:'تواصل',alt:'English',
  pill:'طبيب · مطوّر تطبيقات · مصري',h1:'د. طارق هيكل<br><em>تطبيقات صمّمها طبيب</em>',
@@ -260,6 +325,10 @@ ar:{brand:'د. طارق هيكل',n_apps:'التطبيقات',n_soon:'قريبا
  k_kick:'قناة الأطفال على يوتيوب',k_h:'حكايات من نور',k_sub:'قصص الأنبياء للأطفال بأسلوب ممتع ومشوّق. اشترك وشاهدها مع أولادك.',k_btn:'شاهد على يوتيوب',k_soon:'رابط القناة قريباً',
  b_kick:'من أنا',b_h:'طبيب يصنع التطبيقات',b_p1:'أنا د. طارق محمد هيكل، مدير أحد مراكز الأورام في مصر، وأعمل في مجال طب الأورام منذ نحو 28 عاماً. من هذه الخبرة تولد تطبيقاتي: أدوات عملية توفّر وقت الطبيب وتدعم قراراته بجانب المريض.',
  b_p2:'وبعيداً عن الطب، أنا مصوّر فوتوغرافي شاركت في العديد من المعارض وفزت بكثير من الجوائز الفنية، وأهوى الرسم والتصميم الفني، وأصمّم البرامج والمواقع – من رفيق للقرآن الكريم إلى محرر صور بالذكاء الاصطناعي – وأنتج فيديوهات للأطفال.',
+ ms_badge:'قريباً',ms_kick:'لامتحانات الترخيص والزمالة الطبية',ms_sub:'ملخصات منظمة لكل التخصصات بأحدث الإرشادات العالمية، مع جداول تشخيص تفريقي واضحة وأسئلة أصلية بنفس أسلوب الامتحان – من طبيب لطبيب.',
+ ms_f1:'أحدث الإرشادات',ms_f1s:'كل موضوع مربوط باسم الإرشاد وسنته: NICE وESMO وEASL وADA…',ms_f2:'نفس أسلوب الامتحان',ms_f2s:'Single best و EXCEPT واختيار متعدد وحالات كاملة بخمسة أسئلة – وكل اختيار عليه شرح.',
+ ms_f3:'وحدات SI و US',ms_f3s:'امتحانات الخليج ومصر تستخدم النظامين، والتطبيق يعرض الوحدة التي تحتاجها.',ms_f4:'عربي · English · Français',ms_f4s:'ثلاث لغات ووضع ليلي مريح للعين.',
+ ms_cta:'بلّغني عند الإطلاق',ms_wa:'السلام عليكم د. طارق، بلّغني لما Smart MedSummary ينزل. أنا بذاكر لامتحان: ',ms_try:'جرّب: اضغط على إجابة.',ms_note:'للأغراض التعليمية فقط، ولا يغني عن التقدير السريري.',
  ct_h:'تواصل معي',ct_sub:'أسئلة أو اشتراكات أو اقتراحات أو تعاون – يسعدني تواصلك.',ft:'© 2026 د. طارق هيكل'}};
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -272,6 +341,7 @@ function render(l){
  document.getElementById('vals').innerHTML=VALS[l].map(v=>`<div class="val"><i>${v[0]}</i><div><b>${esc(v[1])}</b><span>${esc(v[2])}</span></div></div>`).join('');
  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.wa_hi));
  document.querySelector('.wa-haris').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.haris_wa);
+ document.querySelector('.wa-ms').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.ms_wa);
  document.querySelector('.wa-mc').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.mc_wa);
  const yb=document.getElementById('ytBtn');
  if(YT){document.getElementById('ytBanner').href=YT;yb.href=YT;yb.querySelector('span').textContent=t.k_btn;yb.style.opacity=1;yb.style.pointerEvents=''}
@@ -284,6 +354,7 @@ render(L);
 document.getElementById('lang').onclick=()=>render(document.documentElement.lang==='ar'?'en':'ar');
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
 document.querySelectorAll('.rev').forEach(e=>io?io.observe(e):e.classList.add('in'));
+(function(){const q=document.getElementById('msq');if(!q)return;const bs=q.querySelectorAll('button');let d=0;bs.forEach(b=>b.addEventListener('click',()=>{if(d)return;d=1;bs.forEach(x=>{if(x.dataset.ok)x.classList.add('ok')});if(!b.dataset.ok)b.classList.add('no');q.querySelector('.ex').classList.add('show')}))})();
 </script>
 </body>
 </html>
