@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart MedSummary</title>
+<meta name="description" content="Smart MedSummary — concise, guideline-based disease summaries and original exam MCQs for SMLE, DHA, DOH, MOHAP, QCHP, PLAB, MRCP, USMLE, EDN and Egyptian exams.">
+<meta name="theme-color" content="#3b2fc9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="splash" class="splash">
+  <img src="icons/icon-512.png" alt="" class="splash-logo">
+  <div class="splash-title">Smart MedSummary</div>
+  <div class="splash-credit">Created by Dr. Tarek Heikal</div>
+</div>
+<header class="topbar">
+  <button class="icon-btn" id="btnBack" aria-label="Back">&#8592;</button>
+  <a href="#/" class="brand" id="brand"><img src="icons/icon-192.png" alt=""><span>Smart MedSummary</span></a>
+  <button class="icon-btn" id="btnHome" aria-label="Home">&#8962;</button>
+  <button class="icon-btn" id="btnSettings" aria-label="Settings">&#9881;</button>
+</header>
+<main id="view" class="view" tabindex="-1"></main>
+<nav class="bottombar">
+  <a href="#/" data-nav="home"><span>&#8962;</span><b data-t="nav_home">Home</b></a>
+  <a href="#/practice" data-nav="practice"><span>&#10003;</span><b data-t="nav_practice">Practice</b></a>
+  <a href="#/exams" data-nav="exams"><span>&#127891;</span><b data-t="nav_exams">Exams</b></a>
+  <a href="#/about" data-nav="about"><span>&#9432;</span><b data-t="nav_about">About</b></a>
+</nav>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
