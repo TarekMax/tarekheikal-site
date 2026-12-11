@@ -3,7 +3,7 @@
   "use strict";
   var CONTACT_EMAIL = "Tariq.m.heikal@gmail.com";
   var WHATSAPP = "201200372590";
-  var APP_VERSION = "1.0.0";
+  var APP_VERSION = "1.0.1";
 
   // ---------- storage (wrapped: may be unavailable) ----------
   var mem = {};
@@ -27,7 +27,7 @@
       high_yield: "High-yield", not_available: "This topic is not written yet.", no_results: "No results", best: "Best", explanation: "Explanation",
       sec: { definition: "Definition", etiology_risk_factors: "Causes & risk factors", pathophysiology: "Pathophysiology", clinical_features: "Clinical features", investigations: "Investigations", lab_values: "Key lab values", differential_diagnosis: "Differential diagnosis", management: "Management", complications: "Complications", red_flags: "Red flags", high_yield_points: "High-yield points", mnemonics: "Mnemonics", guidelines: "Guidelines & sources", see_also: "See also" },
       th_test: "Test", th_cond: "Condition", th_feat: "Distinguishing features", th_key: "Key test",
-      created_by: "Created by Dr. Tarek Heikal", contact: "Contact", version: "Version", tested_with: "Testers: thank you for helping review the content!" },
+      created_by: "Created by Dr. Tarek Heikal", contact: "Contact", version: "Version", tested_with: "Testers: thank you for helping review the content!", indep: "Independent educational app. Not affiliated with, endorsed by or connected to SCFHS, DHA, DOH, MOHAP, QCHP, the GMC, the MRCP(UK) Federation, USMLE/NBME/FSMB, the CNG or any Egyptian examining body. Exam names belong to their owners.", more_soon: "More specialties coming soon" },
     ar: { nav_home: "الرئيسية", nav_practice: "تدريب", nav_exams: "الامتحانات", nav_about: "عن التطبيق",
       growing: "يزداد كل يوم ويُحدَّث يوميًا", hero_t: "Smart MedSummary", hero_p: "ملخصات للأمراض مبنية على أحدث الإرشادات وأسئلة أصلية بنمط امتحانات الخليج ومصر وبريطانيا وأمريكا وفرنسا.",
       diseases: "مرض", mcqs: "سؤال", specialties: "التخصصات", search_ph: "ابحث عن مرض…",
@@ -43,7 +43,7 @@
       high_yield: "مهم جدًا", not_available: "هذا الموضوع لم يُكتب بعد.", no_results: "لا توجد نتائج", best: "أفضل نتيجة", explanation: "الشرح",
       sec: { definition: "التعريف", etiology_risk_factors: "الأسباب وعوامل الخطورة", pathophysiology: "الفيزيولوجيا المرضية", clinical_features: "الأعراض والعلامات", investigations: "الفحوصات", lab_values: "قيم التحاليل المهمة", differential_diagnosis: "التشخيص التفريقي", management: "العلاج", complications: "المضاعفات", red_flags: "علامات الخطر", high_yield_points: "نقاط مهمة للامتحان", mnemonics: "طرق للحفظ", guidelines: "الإرشادات والمصادر", see_also: "انظر أيضًا" },
       th_test: "التحليل", th_cond: "الحالة", th_feat: "ما يميزها", th_key: "الفحص الحاسم",
-      created_by: "Created by Dr. Tarek Heikal", contact: "تواصل", version: "الإصدار", tested_with: "للمختبرين: شكرًا لمساعدتكم في مراجعة المحتوى!" },
+      created_by: "Created by Dr. Tarek Heikal", contact: "تواصل", version: "الإصدار", tested_with: "للمختبرين: شكرًا لمساعدتكم في مراجعة المحتوى!", indep: "تطبيق تعليمي مستقل، غير تابع ولا معتمد من الهيئة السعودية للتخصصات الصحية أو هيئة الصحة بدبي أو دائرة الصحة بأبوظبي أو وزارة الصحة الإماراتية أو قطر أو المجلس الطبي البريطاني أو اتحاد MRCP أو USMLE أو أي جهة امتحانات مصرية أو فرنسية. أسماء الامتحانات ملك لأصحابها.", more_soon: "تخصصات جديدة قريبًا" },
     fr: { nav_home: "Accueil", nav_practice: "Entraînement", nav_exams: "Examens", nav_about: "À propos",
       growing: "En augmentation chaque jour · mis à jour quotidiennement", hero_t: "Smart MedSummary", hero_p: "Résumés de maladies fondés sur les recommandations et QCM originaux pour les examens du Golfe, d'Égypte, du Royaume-Uni, des États-Unis et de France.",
       diseases: "Maladies", mcqs: "QCM", specialties: "Spécialités", search_ph: "Rechercher une maladie…",
@@ -59,7 +59,7 @@
       high_yield: "À retenir", not_available: "Ce sujet n'est pas encore rédigé.", no_results: "Aucun résultat", best: "Meilleur", explanation: "Explication",
       sec: { definition: "Définition", etiology_risk_factors: "Causes et facteurs de risque", pathophysiology: "Physiopathologie", clinical_features: "Clinique", investigations: "Examens complémentaires", lab_values: "Valeurs biologiques clés", differential_diagnosis: "Diagnostic différentiel", management: "Prise en charge", complications: "Complications", red_flags: "Signes d'alarme", high_yield_points: "Points clés", mnemonics: "Moyens mnémotechniques", guidelines: "Recommandations et sources", see_also: "Voir aussi" },
       th_test: "Analyse", th_cond: "Diagnostic", th_feat: "Éléments distinctifs", th_key: "Examen clé",
-      created_by: "Created by Dr. Tarek Heikal", contact: "Contact", version: "Version", tested_with: "Testeurs : merci de nous aider à relire le contenu !" }
+      created_by: "Created by Dr. Tarek Heikal", contact: "Contact", version: "Version", tested_with: "Testeurs : merci de nous aider à relire le contenu !", indep: "Application éducative indépendante, sans lien ni approbation de la SCFHS, DHA, DOH, MOHAP, QCHP, du GMC, de la Fédération MRCP(UK), de l'USMLE/NBME/FSMB, du CNG ni d'aucun organisme d'examen égyptien. Les noms des examens appartiennent à leurs propriétaires.", more_soon: "D'autres spécialités bientôt" }
   };
   var state = { lang: sget("lang", (navigator.language || "en").slice(0, 2) === "ar" ? "ar" : ((navigator.language || "").slice(0, 2) === "fr" ? "fr" : "en")),
     theme: sget("theme", (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"),
@@ -81,7 +81,7 @@
   function toast(msg) { var el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("show"); }, 2200); }
   function stars(n) { n = n || 1; return "★★★".slice(0, n) + "☆☆☆".slice(0, 3 - n); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  var ICONS = { oncology: "🎗️", "internal-medicine": "🩺", obgyn: "🤰", paediatrics: "🧸", surgery: "🔪", emergency: "🚑", psychiatry: "🧠", dermatology: "🧴", ophthalmology: "👁️", ent: "👂", orthopaedics: "🦴", urology: "💧" };
+  var ICONS = { oncology: "🎗️", "internal-medicine": "🩺", obgyn: "🤰", paediatrics: "🧸", surgery: "🔪", emergency: "🚑", psychiatry: "🧠", dermatology: "🧴", ophthalmology: "👁️", ent: "👂", orthopaedics: "🦴", urology: "💧", radiology: "🩻", "clinical-pathology": "🧪" };
 
   function fetchJSON(url) { return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function loadCatalog() { return state.catalog ? Promise.resolve(state.catalog) : fetchJSON("content/catalog.json").then(function (c) { state.catalog = c; return c; }); }
@@ -142,24 +142,26 @@
   function viewHome() {
     var c = state.catalog;
     var html = "<section class='hero'><h1>" + esc(t("hero_t")) + "</h1><p>" + esc(t("hero_p")) + "</p>" +
-      "<div class='stats'><div class='stat'><b>" + c.totals.diseases + "</b>" + esc(t("diseases")) + "</div><div class='stat'><b>" + c.totals.mcqs + "</b>" + esc(t("mcqs")) + "</div><div class='stat'><b>" + c.specialties.length + "</b>" + esc(t("specialties")) + "</div></div><div class='growing'>📈 " + esc(t("growing")) + "</div></section>" +
+      "<div class='stats'><div class='stat'><b>" + c.totals.diseases + "</b>" + esc(t("diseases")) + "</div><div class='stat'><b>" + c.totals.mcqs + "</b>" + esc(t("mcqs")) + "</div><div class='stat'><b>" + c.specialties.filter(function (s) { return s.topics.some(function (x) { return x.available; }); }).length + "</b>" + esc(t("specialties")) + "</div></div><div class='growing'>📈 " + esc(t("growing")) + "</div></section>" +
       "<div class='search'><input id='q' type='search' placeholder='" + esc(t("search_ph")) + "' autocomplete='off'></div><div id='results'></div>" +
       "<div class='section-title'>" + esc(t("specialties")) + "</div><div class='grid'>";
+    var soonList = [];
     c.specialties.forEach(function (s) {
       var ready = s.topics.filter(function (x) { return x.available; }).length;
       var soon = ready === 0;
+      if (soon) { soonList.push(specName(s)); return; }
       html += "<a class='card spec" + (soon ? " soon" : "") + "' href='#/s/" + s.id + "'><div class='ic'>" + (ICONS[s.id] || "📘") + "</div><h3>" + esc(specName(s)) + "</h3>" +
         (soon ? "<small>" + esc(t("coming_soon")) + "</small><div class='badges'><span class='badge gray'>" + esc(t("coming_soon")) + "</span></div>"
           : "<small>" + ready + " " + esc(t("of")) + " " + s.topics.length + " " + esc(t("topics_ready")) + "</small><div class='badges'><span class='badge'>" + esc(t("under_review")) + "</span></div>") + "</a>";
     });
-    html += "</div><div class='footer-sig'>" + esc(t("created_by")) + "</div>";
+    html += "</div>" + (soonList.length ? "<p class='small muted center'>🕒 " + esc(t("more_soon")) + ": " + esc(soonList.join(" · ")) + "</p>" : "") + "<div class='footer-sig'>" + esc(t("created_by")) + "</div>";
     view.innerHTML = html;
     var q = $("#q");
     q.oninput = function () {
       var term = q.value.trim().toLowerCase(), out = "";
       if (term.length < 2) { $("#results").innerHTML = ""; return; }
       var hits = [];
-      c.specialties.forEach(function (s) { s.topics.forEach(function (tp) { if (tp.title.toLowerCase().indexOf(term) >= 0 || (tp.system || "").toLowerCase().indexOf(term) >= 0) hits.push([s, tp]); }); });
+      c.specialties.forEach(function (s) { s.topics.forEach(function (tp) { if (tp.available && tp.title.toLowerCase().indexOf(term) >= 0 || (tp.system || "").toLowerCase().indexOf(term) >= 0) hits.push([s, tp]); }); });
       out = hits.length ? "<div class='list' style='margin-top:10px'>" + hits.slice(0, 30).map(function (h) { return topicItem(h[1], h[0]); }).join("") + "</div>" : "<p class='muted'>" + esc(t("no_results")) + "</p>";
       $("#results").innerHTML = out;
     };
@@ -174,11 +176,12 @@
     var s = state.catalog.specialties.filter(function (x) { return x.id === sid; })[0];
     if (!s) return viewHome();
     var html = "<div class='section-title'><span>" + (ICONS[s.id] || "") + " " + esc(specName(s)) + "</span>" + (s.topics.some(function (x) { return x.available; }) ? "<span class='badge'>" + esc(t("under_review")) + "</span>" : "") + "</div>";
-    if (!s.topics.length) {
+    var shown = s.topics.filter(function (x) { return x.available; });
+    if (!shown.length) {
       html += "<div class='card center'><p style='font-size:40px;margin:6px'>" + (ICONS[s.id] || "📘") + "</p><p><b>" + esc(t("coming_soon")) + "</b></p></div>";
     } else {
       var sys = null; html += "<div class='list'>";
-      s.topics.slice().sort(function (a, b) { return (b.available ? 1 : 0) - (a.available ? 1 : 0); }).forEach(function (tp) {
+      shown.forEach(function (tp) {
         if (tp.system !== sys) { sys = tp.system; html += "<div class='sys-head'>" + esc(sys || "") + "</div>"; }
         html += topicItem(tp, null);
       });
@@ -330,6 +333,7 @@
     var c = state.catalog;
     view.innerHTML = "<div class='hero' style='text-align:center'><img src='icons/icon-192.png' alt='' style='width:84px;height:84px;border-radius:22px;background:#fff'><h1 style='margin-top:10px'>Smart MedSummary</h1><p>" + esc(t("created_by")) + "</p></div>" +
       "<div class='notice'><b>" + esc(t("disclaimer_t")) + ":</b> " + esc(t("disclaimer")) + "</div>" +
+      "<div class='notice'>" + esc(t("indep")) + "</div>" +
       "<div class='card'><p>" + esc(t("tested_with")) + "</p><p><b>" + esc(t("contact")) + ":</b> <a href='mailto:" + CONTACT_EMAIL + "'>" + CONTACT_EMAIL + "</a> · <a href='https://wa.me/" + WHATSAPP + "' target='_blank' rel='noopener'>WhatsApp</a></p>" +
       "<p class='small muted'>" + esc(t("version")) + " " + APP_VERSION + " · content " + esc(c.version) + " · " + c.totals.diseases + " " + esc(t("diseases")) + " · " + c.totals.mcqs + " " + esc(t("mcqs")) + "</p>" +
       "<p class='small'>More apps: <a href='https://tarekheikal.com' target='_blank' rel='noopener'>tarekheikal.com</a> — Smart Oncotools · Acute Care Kit · coming soon: Smart MedCalc</p><p class='small'><a href='privacy.html' target='_blank' rel='noopener'>Privacy policy</a></p></div>";
