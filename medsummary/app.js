@@ -1,7 +1,7 @@
 /* Smart MedSummary — Created by Dr. Tarek Heikal */
 (function () {
   "use strict";
-  var CONTACT_EMAIL = "Tariq.m.heikal@gmail.com";
+  var CONTACT_EMAIL = "info@tarekheikal.com";
   var WHATSAPP = "201200372590";
   var APP_VERSION = "1.0.1";
 
