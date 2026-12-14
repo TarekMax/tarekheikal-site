@@ -223,6 +223,23 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:14px}
 footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
 .rev{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rev.in{opacity:1;transform:none}
 @media(max-width:900px){.hero{padding-top:0!important}.hero .hero-bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1100/1000;margin-bottom:-60px}.hero .hero-bg img,[dir=rtl] .hero .hero-bg img{transform:none;object-position:100% 20%}.hero .hero-bg:after,[dir=rtl] .hero .hero-bg:after{background:linear-gradient(0deg,var(--navy) 3%,rgba(8,22,52,.5) 28%,rgba(8,22,52,0) 55%)}.hero .wrap>div{max-width:none}}
+/* Dr. Bondoq – cat-doctor guide who introduces each section */
+.bq{display:flex;align-items:flex-end;gap:12px;margin:0 0 20px}
+.bq img{width:auto;height:110px;flex:none;filter:drop-shadow(0 6px 10px rgba(8,22,52,.18));transform-origin:50% 100%;transition:transform .3s}
+.bq:hover img{transform:rotate(-4deg) scale(1.05)}
+/* in Arabic the cat stands on the right: mirror it so it faces and points at the content */
+[dir=rtl] .bq img{transform:scaleX(-1)}[dir=rtl] .bq:hover img{transform:scaleX(-1) rotate(-4deg) scale(1.05)}
+@media(max-width:760px){.gal .bq{justify-content:center}}
+.bqb{position:relative;margin:0 0 26px;max-width:440px;background:#fff;color:var(--ink);border:1.5px solid var(--gold2);border-radius:18px;border-end-start-radius:4px;padding:10px 16px 11px;font-size:15.5px;line-height:1.55;box-shadow:0 10px 26px rgba(14,26,51,.10)}
+.bqb b{display:block;color:var(--goldd);font-size:12.5px;font-weight:800;margin-bottom:2px}
+.rev .bqb,.bq.rev .bqb{opacity:0;transform:scale(.85) translateY(6px);transform-origin:0 100%;transition:opacity .45s .35s,transform .45s .35s cubic-bezier(.3,1.6,.6,1)}
+[dir=rtl] .rev .bqb{transform-origin:100% 100%}
+.rev.in .bqb{opacity:1;transform:none}
+.bq.dark .bqb{border-color:rgba(232,181,74,.6);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.bq.mid{justify-content:center}
+.hero .bq{margin:30px 0 0}
+@media(max-width:600px){.bq img{height:76px}.bqb{font-size:14.5px;margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.bq img{transition:none}.rev .bqb{opacity:1!important;transform:none!important;transition:none}}
 </style>
 </head>
 <body>
@@ -250,6 +267,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
    <a class="btn ghost wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-t="cta2"></span></a>
    <a class="btn ghost gal-link" href="/gallery/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="4"/></svg><span data-t="g_go"></span></a>
   </div>
+  <div class="bq dark rev"><img src="/assets/bondoq/welcome.webp" alt="" aria-hidden="true" loading="lazy" width="199" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_hero"></span></p></div>
   <div class="stats">
    <div><b>28</b><span data-t="s0"></span></div>
    <div><b>4</b><span data-t="s1"></span></div>
@@ -261,12 +279,12 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
 </div></section>
 
 <section id="apps"><div class="wrap">
- <div class="head rev"><div class="kick" data-t="a_kick"></div><h2 data-t="a_h"></h2><p class="sub" data-t="a_sub"></p></div>
+ <div class="head rev"><div class="bq"><img src="/assets/bondoq/point_here.webp" alt="" aria-hidden="true" loading="lazy" width="197" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_apps"></span></p></div><div class="kick" data-t="a_kick"></div><h2 data-t="a_h"></h2><p class="sub" data-t="a_sub"></p></div>
  <div class="apps" id="appList"></div>
 </div></section>
 
 <section class="soon" id="soon"><div class="wrap">
- <div class="head rev"><div class="kick" data-t="c_kick"></div><h2 data-t="c_h"></h2><p class="sub" data-t="c_sub"></p></div>
+ <div class="head rev"><div class="bq"><img src="/assets/bondoq/quick_check.webp" alt="" aria-hidden="true" loading="lazy" width="195" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_soon"></span></p></div><div class="kick" data-t="c_kick"></div><h2 data-t="c_h"></h2><p class="sub" data-t="c_sub"></p></div>
  <div class="grid2">
   <div class="sc rev">
    <div class="top"><img src="/assets/i-haris.svg" alt="Dr. Haris"><div><h3>Dr. Haris · د. حارس</h3><span class="badge test" data-t="test_b"></span></div></div>
@@ -290,6 +308,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
  <div class="ms rev">
   <div class="ms-top">
    <div>
+    <div class="bq dark"><img src="/assets/bondoq/medical_report.webp" alt="" aria-hidden="true" loading="lazy" width="204" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_ms"></span></p></div>
     <span class="ms-badge"><i></i><span data-t="ms_badge"></span></span>
     <div class="kick" data-t="ms_kick"></div>
     <h2>Smart MedSummary</h2>
@@ -318,7 +337,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
 <section id="gallery" style="padding-top:20px"><div class="wrap">
  <div class="gal rev">
   <a class="gcam gal-link" href="/gallery/" aria-label="Tarek Heikal Art Gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="4"/><circle cx="12" cy="13.5" r="1.6"/></svg></a>
-  <div><div class="kick" data-t="g_kick"></div><h2>Tarek Heikal Art Gallery</h2><p class="sub" data-t="g_sub"></p>
+  <div><div class="bq dark"><img src="/assets/bondoq/browse_app.webp" alt="" aria-hidden="true" loading="lazy" width="201" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_gal"></span></p></div><div class="kick" data-t="g_kick"></div><h2>Tarek Heikal Art Gallery</h2><p class="sub" data-t="g_sub"></p>
    <div class="gtags"><span data-t="g_t1"></span><span data-t="g_t2"></span><span data-t="g_t3"></span></div></div>
   <div class="gbtns"><a class="btn gbtn gal-link" href="/gallery/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="4"/></svg><span data-t="g_go"></span></a>
   <a class="btn gfb" href="https://www.facebook.com/TarekArtsGallery/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.3V2.1L14.2 2C10.9 2 10 4.4 10 6.4v2.1H7.6v3.8H10V22h4v-9.7h3l.5-3.8H14z"/></svg><span data-t="g_btn"></span></a></div>
@@ -327,7 +346,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
 
 <!-- Other projects: kids channel + Kanoo Zaman as a compact strip -->
 <section id="more" style="padding-top:20px"><div class="wrap">
- <div class="head rev" style="margin-bottom:24px"><div class="kick" data-t="o_kick"></div><h2 data-t="o_h"></h2></div>
+ <div class="head rev" style="margin-bottom:24px"><div class="bq"><img src="/assets/bondoq/care.webp" alt="" aria-hidden="true" loading="lazy" width="173" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_more"></span></p></div><div class="kick" data-t="o_kick"></div><h2 data-t="o_h"></h2></div>
  <div class="more">
   <article class="pc rev" id="kids">
    <a class="cover" id="ytBanner" target="_blank" rel="noopener"><img src="/assets/kids-banner.webp" alt="حكايات من نور – قصص الأنبياء للأطفال" loading="lazy" width="1200" height="675"></a>
@@ -353,7 +372,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
 
 <section id="about"><div class="wrap">
  <div class="about">
-  <div class="rev"><div class="avatar"><img src="/assets/avatar.webp" alt="Dr. Tarek Heikal" loading="lazy" width="400" height="400"></div><div class="kick" data-t="b_kick"></div><h2 data-t="b_h"></h2><p class="sub" data-t="b_p1" style="margin-bottom:14px"></p><p class="sub" data-t="b_p2"></p>
+  <div class="rev"><div class="avatar"><img src="/assets/avatar.webp" alt="Dr. Tarek Heikal" loading="lazy" width="400" height="400"></div><div class="bq"><img src="/assets/bondoq/question.webp" alt="" aria-hidden="true" loading="lazy" width="211" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_about"></span></p></div><div class="kick" data-t="b_kick"></div><h2 data-t="b_h"></h2><p class="sub" data-t="b_p1" style="margin-bottom:14px"></p><p class="sub" data-t="b_p2"></p>
    <div class="center">
     <!-- Center logo: put the official logo file at /assets/center-logo.webp and it appears here automatically -->
     <span class="clogo"><svg viewBox="0 0 24 24" fill="none" stroke="#0F2554" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z"/><path d="M12 11v5M9.5 13.5h5" stroke="#B7791F"/></svg><img src="/assets/center-logo.webp" alt="Damietta Oncology Center logo" onerror="this.remove()"></span>
@@ -376,7 +395,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
 
 <section id="contact" style="padding-top:0"><div class="wrap">
  <div class="contact rev">
-  <h2 data-t="ct_h"></h2><p class="sub" data-t="ct_sub"></p>
+  <div class="bq dark mid"><img src="/assets/bondoq/emergency_booking.webp" alt="" aria-hidden="true" loading="lazy" width="201" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_ct"></span></p></div><h2 data-t="ct_h"></h2><p class="sub" data-t="ct_sub"></p>
   <div class="btns">
    <span class="wa-sup"><a class="btn gold wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>WhatsApp</span> <bdi dir="ltr">01200372590</bdi></a><small data-t="ct_sup"></small></span>
    <a class="btn ghost" href="mailto:info@tarekheikal.com">info@tarekheikal.com</a>
@@ -417,7 +436,8 @@ const QZ={
  ar:{qt:'سؤال نموذجي · الأورام · SMLE / DHA',q:'مريض عمره 63 عاماً ومدخّن شره، لديه كتلة مركزية متكهّفة في الرئة مع تشوّش ذهني وإمساك. الكالسيوم المصحّح 3.25 مليمول/لتر (13.0 مجم/ديسيلتر) مع انخفاض هرمون الغدة الجار درقية (PTH). ما نوع الورم الأرجح؟',o:['سرطان الخلايا الصغيرة|Small cell carcinoma','سرطان الخلايا الحرشفية|Squamous cell carcinoma','السرطان الغدّي|Adenocarcinoma','الورم السرطاوي|Carcinoid tumour'],ok:1,
   ex:'<b>سرطان الخلايا الحرشفية.</b> ورم مركزي متكهّف مع ارتفاع الكالسيوم غير المعتمد على PTH ← إفراز PTHrP. أما سرطان الخلايا الصغيرة فيسبب SIADH وإفراز ACTH الهاجر، وليس ارتفاع الكالسيوم بسبب PTHrP.'}};
 const T={
-en:{brand:'Dr. Tarek Heikal',n_kz:'Kanoo Zaman',kz_kick:'Reels on TikTok & YouTube',kz_h:'Kanoo Zaman',kz_sub:'Egyptian folk proverbs and the stories behind them, wisdom from the Quran and Sunnah, and tales from al-Jahiz — short animated reels with an old-days flavour.',kz_t1:'Folk proverbs',kz_t2:'Islamic wisdom',kz_t3:'Funny tales',kz_t4:'For all ages',kz_fb:'Facebook',kz_yt:'YouTube',kz_tt:'TikTok',kz_soon:'coming soon',n_apps:'Apps',n_soon:'Coming soon',n_kids:'Kids channel',n_more:'Other projects',n_gal:'Photography',g_kick:'Photography',g_sub:'Alongside medicine and apps, I am a photographer well known in Damietta and across Egypt, with many exhibitions and art awards. See my work in my gallery.',g_t1:'Exhibitions',g_t2:'Art awards',g_t3:'Damietta · Egypt',g_btn:'Facebook page',g_go:'Open the gallery',n_about:'About',n_contact:'Contact',alt:'العربية',menu:'Menu',close:'Close menu',
+en:{bq_n:'Dr. Bondoq',bq_hero:'Welcome! I’m Dr. Bondoq, your guide. Let me show you around Dr. Tarek’s apps and projects.',bq_apps:'These apps are ready to use now. Tap any app to open its page.',bq_soon:'I’m still examining these ones – they’re in testing and coming soon.',bq_ms:'Preparing for a licensing exam? Try the sample question and tap an answer.',bq_gal:'Time for art! Here are Dr. Tarek’s award-winning photographs.',bq_more:'Projects made with love: stories for children and wisdom from the old days.',bq_about:'Want to know who Dr. Tarek is? Read on.',bq_ct:'Need something? Message Dr. Tarek on WhatsApp – he’ll be happy to help.',
+ brand:'Dr. Tarek Heikal',n_kz:'Kanoo Zaman',kz_kick:'Reels on TikTok & YouTube',kz_h:'Kanoo Zaman',kz_sub:'Egyptian folk proverbs and the stories behind them, wisdom from the Quran and Sunnah, and tales from al-Jahiz — short animated reels with an old-days flavour.',kz_t1:'Folk proverbs',kz_t2:'Islamic wisdom',kz_t3:'Funny tales',kz_t4:'For all ages',kz_fb:'Facebook',kz_yt:'YouTube',kz_tt:'TikTok',kz_soon:'coming soon',n_apps:'Apps',n_soon:'Coming soon',n_kids:'Kids channel',n_more:'Other projects',n_gal:'Photography',g_kick:'Photography',g_sub:'Alongside medicine and apps, I am a photographer well known in Damietta and across Egypt, with many exhibitions and art awards. See my work in my gallery.',g_t1:'Exhibitions',g_t2:'Art awards',g_t3:'Damietta · Egypt',g_btn:'Facebook page',g_go:'Open the gallery',n_about:'About',n_contact:'Contact',alt:'العربية',menu:'Menu',close:'Close menu',
  pill:'Physician · App developer · Egyptian',h1:'Dr. Tarek Heikal<br><em>Apps built by a doctor</em>',
  role:'Oncologist · General Director, Damietta Oncology Center',
  lead:'I am an oncologist and the General Director of Damietta Oncology Center in Egypt. I design and build apps that help doctors at work – and useful apps for everyone.',
@@ -439,7 +459,8 @@ en:{brand:'Dr. Tarek Heikal',n_kz:'Kanoo Zaman',kz_kick:'Reels on TikTok & YouTu
  ms_cta:'Tell me when it launches',ms_wa:'Hello Dr. Tarek, please tell me when Smart MedSummary launches. I am preparing for: ',ms_try:'Try it: tap an answer.',ms_note:'For educational purposes only; not a substitute for clinical judgment.',
  ct_h:'Let’s talk',ct_sub:'Questions, subscriptions, feedback or collaboration – I would be happy to hear from you.',ct_sup:'Customer support',ft:'© 2026 Dr. Tarek Heikal',ft_priv:'Privacy policy',
  title:'Dr. Tarek Heikal – Oncologist & App Developer'},
-ar:{brand:'د. طارق هيكل',n_kz:'كانوا زمان',kz_kick:'ريلز على تيك توك ويوتيوب',kz_h:'كانوا زمان',kz_sub:'أمثال شعبية مصرية وحكاية أصلها، وحكم من القرآن والسنة، ونوادر الجاحظ وحكايات العرب — ريلز متحرّكة قصيرة بطعم زمان.',kz_t1:'أمثال شعبية',kz_t2:'حكم إسلامية',kz_t3:'مواقف طريفة',kz_t4:'للكبار والصغار',kz_fb:'فيسبوك',kz_yt:'يوتيوب',kz_tt:'تيك توك',kz_soon:'قريباً',n_apps:'التطبيقات',n_soon:'قريباً',n_kids:'قناة الأطفال',n_more:'مشاريع أخرى',n_gal:'التصوير',g_kick:'التصوير الفوتوغرافي',g_sub:'بجانب الطب والتطبيقات، أنا مصوّر فوتوغرافي معروف في دمياط وعلى مستوى مصر، أقمت العديد من المعارض وفزت بكثير من الجوائز الفنية. شاهد أعمالي في معرضي.',g_t1:'معارض فنية',g_t2:'جوائز فنية',g_t3:'دمياط · مصر',g_btn:'صفحة فيسبوك',g_go:'ادخل معرض الصور',n_about:'من أنا',n_contact:'تواصل',alt:'English',menu:'القائمة',close:'إغلاق القائمة',
+ar:{bq_n:'دكتور بندق',bq_hero:'أهلاً بيك! أنا دكتور بندق، مرشدك هنا. تعالى أعرّفك على تطبيقات ومشاريع د. طارق.',bq_apps:'دي التطبيقات الجاهزة دلوقتي. اضغط على أي تطبيق تفتح صفحته.',bq_soon:'لسه بكشف على التطبيقات دي… تحت التجربة ونازلة قريب.',bq_ms:'بتذاكر لامتحان ترخيص؟ جرّب السؤال النموذجي واختار إجابة.',bq_gal:'وقت الفن! هنا صور د. طارق الحاصلة على جوايز.',bq_more:'مشاريع معمولة بحب: قصص للأطفال وحكم من زمان.',bq_about:'عايز تعرف مين د. طارق؟ كمّل قراية.',bq_ct:'محتاج حاجة؟ ابعت لـ د. طارق على واتساب ويسعده يساعدك.',
+ brand:'د. طارق هيكل',n_kz:'كانوا زمان',kz_kick:'ريلز على تيك توك ويوتيوب',kz_h:'كانوا زمان',kz_sub:'أمثال شعبية مصرية وحكاية أصلها، وحكم من القرآن والسنة، ونوادر الجاحظ وحكايات العرب — ريلز متحرّكة قصيرة بطعم زمان.',kz_t1:'أمثال شعبية',kz_t2:'حكم إسلامية',kz_t3:'مواقف طريفة',kz_t4:'للكبار والصغار',kz_fb:'فيسبوك',kz_yt:'يوتيوب',kz_tt:'تيك توك',kz_soon:'قريباً',n_apps:'التطبيقات',n_soon:'قريباً',n_kids:'قناة الأطفال',n_more:'مشاريع أخرى',n_gal:'التصوير',g_kick:'التصوير الفوتوغرافي',g_sub:'بجانب الطب والتطبيقات، أنا مصوّر فوتوغرافي معروف في دمياط وعلى مستوى مصر، أقمت العديد من المعارض وفزت بكثير من الجوائز الفنية. شاهد أعمالي في معرضي.',g_t1:'معارض فنية',g_t2:'جوائز فنية',g_t3:'دمياط · مصر',g_btn:'صفحة فيسبوك',g_go:'ادخل معرض الصور',n_about:'من أنا',n_contact:'تواصل',alt:'English',menu:'القائمة',close:'إغلاق القائمة',
  pill:'طبيب · مطوّر تطبيقات · مصري',h1:'د. طارق هيكل<br><em>تطبيقات صمّمها طبيب</em>',
  role:'طبيب أورام · مدير عام مركز علاج الأورام بدمياط',
  lead:'أنا طبيب أورام ومدير عام مركز علاج الأورام بدمياط. أصمّم وأطوّر تطبيقات تساعد الأطباء في عملهم – وتطبيقات مفيدة لكل الناس.',
