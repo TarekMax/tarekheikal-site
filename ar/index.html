@@ -116,7 +116,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:
 .chip.ok{background:#FFF2D6;color:#8A5A10}
 .go{display:inline-flex;align-items:center;gap:8px;background:var(--navy2);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:15px}
 .go:hover{background:var(--navy3)}
-.go svg{width:16px;height:16px;color:var(--gold2)}[dir=rtl] .go svg{transform:scaleX(-1)}
+.gos{display:flex;flex-wrap:wrap;gap:10px}.go.beta{background:linear-gradient(135deg,var(--gold),#D99A2B);color:var(--navy)}.go svg{width:16px;height:16px;color:var(--gold2)}[dir=rtl] .go svg{transform:scaleX(-1)}
 .shot{align-self:center;border-radius:26px;overflow:hidden;border:6px solid #111A2E;box-shadow:0 20px 40px rgba(14,26,51,.25);max-height:430px}
 .shot img{width:100%;object-fit:cover;object-position:top}
 /* coming soon */
@@ -330,7 +330,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
      <div><b data-t="ms_f3"></b><span data-t="ms_f3s"></span></div>
      <div><b data-t="ms_f4"></b><span data-t="ms_f4s"></span></div>
     </div>
-    <div class="btns"><a class="btn gold wa-ms" target="_blank" rel="noopener"><span data-t="ms_cta"></span></a></div>
+    <div class="btns"><a class="btn gold" href="/beta/#medsummary"><span data-t="ms_beta"></span></a><a class="btn ghost wa-ms" target="_blank" rel="noopener"><span data-t="ms_cta"></span></a></div>
    </div>
    <div class="msq" id="msq">
     <span class="qt"></span>
@@ -424,13 +424,13 @@ const KZ_FB='', KZ_YT='https://www.youtube.com/@kanozaman', KZ_TT='https://www.t
 const WA='201200372590'; // رقم دعم العملاء على واتساب (01200372590)
 const NAVY='#0F2554';
 const APPS=[
- {id:'onco',name:'Smart Oncotools',icon:'/assets/i-onco.webp',shot:'/assets/s-onco.webp',url:'https://oncotools.tarekheikal.com/',
+ {id:'onco',beta:1,name:'Smart Oncotools',icon:'/assets/i-onco.webp',shot:'/assets/s-onco.webp',url:'https://oncotools.tarekheikal.com/',
   en:{tag:'For oncology physicians & pharmacists',p:'The all-in-one oncology toolkit: protocols, patient dose calculation and chemotherapy orders in one fast app that works offline.',L:['300+ chemotherapy, targeted & immunotherapy protocols','Patient dose calculation and printable chemo orders','TNM staging, CTCAE, ICD-O-3 and pediatric oncology','Protocols reviewed by oncology professors at Egyptian universities'],C:['Web app','Android · Google Play testing','English · Français · العربية'],go:'Visit Smart Oncotools',alt:'Smart Oncotools home screen: new patient, adult protocols, drug dosing, TNM staging and ICD-O-3'},
   ar:{tag:'لأطباء وصيادلة الأورام',p:'حقيبة أدوات الأورام المتكاملة: البروتوكولات وحساب جرعات المريض والأوامر العلاجية في تطبيق واحد سريع يعمل بدون إنترنت.',L:['أكثر من 300 بروتوكول للعلاج الكيميائي والموجّه والمناعي','حساب جرعات المريض وأوامر علاجية جاهزة للطباعة','تصنيف TNM و CTCAE و ICD-O-3 وأورام الأطفال','البروتوكولات مراجَعة من أساتذة الأورام بالجامعات المصرية'],C:['نسخة ويب','أندرويد · اختبار على Google Play','English · Français · العربية'],go:'زُر صفحة Smart Oncotools',alt:'الشاشة الرئيسية لتطبيق Smart Oncotools: مريض جديد وبروتوكولات البالغين وحساب الجرعات وتصنيف TNM و ICD-O-3'}},
- {id:'editor',name:'Smart Editor',icon:'/assets/i-editor.webp',shot:'/assets/s-editor.webp',url:'https://editor.tarekheikal.com/',
+ {id:'editor',beta:1,name:'Smart Editor',icon:'/assets/i-editor.webp',shot:'/assets/s-editor.webp',url:'https://editor.tarekheikal.com/',
   en:{tag:'AI photo editor',p:'Pro photo editing on your phone, powered by AI that runs on the device itself – your photos never leave your phone.',L:['AI upscale ×2 / ×4 and face restoration','Background & sky replacement, magic eraser','Portrait & beauty tools, 35 pro filters','Sponsored by the Adasa Damietta Photography Club'],C:['Android','Web version','العربية · English'],go:'Visit Smart Editor',alt:'Smart Editor editing a boat photo, with smart auto-enhance suggestions and light, colour and filter tools'},
   ar:{tag:'محرر صور بالذكاء الاصطناعي',p:'تعديل احترافي للصور على موبايلك بذكاء اصطناعي يعمل على الجهاز نفسه – صورك لا تخرج من موبايلك.',L:['تكبير الدقة ×2 و×4 وترميم الوجوه','تغيير الخلفية والسماء والممحاة السحرية','أدوات البورتريه والتجميل و35 فلتر احترافي','برعاية نادي عدسة دمياط للتصوير الفوتوغرافي'],C:['أندرويد','نسخة ويب','العربية · English'],go:'زُر صفحة Smart Editor',alt:'تطبيق Smart Editor أثناء تعديل صورة مركب مع اقتراحات التحسين التلقائي وأدوات الإضاءة والألوان والفلاتر'}},
- {id:'wasila',name:'الوسيلة · Al-Wasila',icon:'/assets/i-wasila.webp',shot:'/assets/s-wasila.webp',url:'https://wasila.tarekheikal.com/about/',
+ {id:'wasila',beta:1,name:'الوسيلة · Al-Wasila',icon:'/assets/i-wasila.webp',shot:'/assets/s-wasila.webp',url:'https://wasila.tarekheikal.com/about/',
   en:{tag:'Quran · Adhan · Azkar',p:'A free Quran companion whose mushaf pages turn like a real book – completely free, with no ads. A sadaqa jariya.',L:['Uthmani mushaf with realistic page-turning','Tafsir al-Muyassar and tajweed colours','Prayer times with full adhan in 7 voices, and qibla','Azkar, Hisn al-Muslim, hadith and Seerah'],C:['Web app','Google Play · soon','Free · no ads'],go:'Visit Al-Wasila',alt:'Al-Wasila mushaf page showing the opening of Surat Al-Baqarah with tajweed colours'},
   ar:{tag:'قرآن · أذان · أذكار',p:'رفيقك مع القرآن بمصحف تتقلّب صفحاته كأنك تمسك مصحفاً حقيقياً – مجاني بالكامل وبدون إعلانات، صدقة جارية.',L:['مصحف بالرسم العثماني بتقليب صفحات حقيقي','التفسير الميسّر وألوان أحكام التجويد','مواقيت الصلاة بالأذان بـ 7 أصوات واتجاه القبلة','الأذكار وحصن المسلم والأحاديث والسيرة النبوية'],C:['نسخة ويب','Google Play · قريباً','مجاني · بدون إعلانات'],go:'زُر صفحة الوسيلة',alt:'صفحة من مصحف الوسيلة تعرض بداية سورة البقرة بألوان أحكام التجويد'}},
  {id:'rafeeq',name:'رفيق · Rafeeq',icon:'/assets/i-rafeeq.webp',shot:'/assets/s-rafeeq.webp',url:'https://rafeeq.damiettacancer.org/',
@@ -466,7 +466,7 @@ en:{bq_n:'Dr. Bondoq',bq_tap:'Dr. Bondoq – tap me',bq_hero:'Welcome! I’m Dr.
  ms_badge:'COMING SOON',ms_kick:'For medical licensing exams',ms_sub:'Organised disease summaries for every specialty, built on the latest international guidelines – with clear differential diagnosis tables and original exam-style questions. From a doctor, for doctors.',
  ms_f1:'Latest guidelines',ms_f1s:'Every topic cites its guideline and year: NICE, ESMO, EASL, ADA…',ms_f2:'Real exam formats',ms_f2s:'Single best answer, EXCEPT, select-all and 5-question patient cases – every option explained.',
  ms_f3:'SI and US units',ms_f3s:'Gulf and Egyptian exams use both, so the app shows the units you need.',ms_f4:'Arabic · English · Français',ms_f4s:'Three languages and an easy-on-the-eyes dark mode.',
- ms_cta:'Tell me when it launches',ms_wa:'Hello Dr. Tarek, please tell me when Smart MedSummary launches. I am preparing for: ',ms_try:'Try it: tap an answer.',ms_note:'For educational purposes only; not a substitute for clinical judgment.',
+ beta_btn:'Try it now – become a tester',ms_beta:'🧪 Try the beta on Google Play',ms_cta:'Tell me when it launches',ms_wa:'Hello Dr. Tarek, please tell me when Smart MedSummary launches. I am preparing for: ',ms_try:'Try it: tap an answer.',ms_note:'For educational purposes only; not a substitute for clinical judgment.',
  ct_h:'Let’s talk',ct_sub:'Questions, subscriptions, feedback or collaboration – I would be happy to hear from you.',ct_sup:'Customer support',ft:'© 2026 Dr. Tarek Heikal',ft_priv:'Privacy policy',
  title:'Dr. Tarek Heikal – Oncologist & App Developer'},
 ar:{bq_n:'دكتور بندق',bq_tap:'دكتور بندق – المسني',bq_hero:'أهلاً بيك! أنا دكتور بندق، مرشدك هنا. تعالى أعرّفك على تطبيقات ومشاريع د. طارق.',bq_apps:'دي التطبيقات الجاهزة دلوقتي. اضغط على أي تطبيق تفتح صفحته.',bq_soon:'لسه بكشف على التطبيقات دي… تحت التجربة ونازلة قريب.',bq_ms:'بتذاكر لامتحان ترخيص؟ جرّب السؤال النموذجي واختار إجابة.',bq_gal:'وقت الفن! هنا صور د. طارق الحاصلة على جوايز.',bq_more:'مشاريع معمولة بحب: قصص للأطفال وحكم من زمان.',bq_about:'عايز تعرف مين د. طارق؟ كمّل قراية.',bq_ct:'محتاج حاجة؟ ابعت لـ د. طارق على واتساب ويسعده يساعدك.',
@@ -489,7 +489,7 @@ ar:{bq_n:'دكتور بندق',bq_tap:'دكتور بندق – المسني',bq_
  ms_badge:'قريباً',ms_kick:'لامتحانات الترخيص والزمالة الطبية',ms_sub:'ملخصات منظمة لكل التخصصات بأحدث الإرشادات العالمية، مع جداول تشخيص تفريقي واضحة وأسئلة أصلية بنفس أسلوب الامتحان – من طبيب لطبيب.',
  ms_f1:'أحدث الإرشادات',ms_f1s:'كل موضوع مربوط باسم الإرشاد وسنته: NICE وESMO وEASL وADA…',ms_f2:'نفس أسلوب الامتحان',ms_f2s:'Single best و EXCEPT واختيار متعدد وحالات كاملة بخمسة أسئلة – وكل اختيار عليه شرح.',
  ms_f3:'وحدات SI و US',ms_f3s:'امتحانات الخليج ومصر تستخدم النظامين، والتطبيق يعرض الوحدة التي تحتاجها.',ms_f4:'عربي · English · Français',ms_f4s:'ثلاث لغات ووضع ليلي مريح للعين.',
- ms_cta:'بلّغني عند الإطلاق',ms_wa:'السلام عليكم د. طارق، بلّغني لما Smart MedSummary ينزل. أنا بذاكر لامتحان: ',ms_try:'جرّب: اضغط على إجابة.',ms_note:'للأغراض التعليمية فقط، ولا يغني عن التقدير السريري.',
+ beta_btn:'جرّبه الآن – كن من المجرّبين',ms_beta:'🧪 جرّب النسخة التجريبية على جوجل بلاي',ms_cta:'بلّغني عند الإطلاق',ms_wa:'السلام عليكم د. طارق، بلّغني لما Smart MedSummary ينزل. أنا بذاكر لامتحان: ',ms_try:'جرّب: اضغط على إجابة.',ms_note:'للأغراض التعليمية فقط، ولا يغني عن التقدير السريري.',
  ct_h:'تواصل معي',ct_sub:'أسئلة أو اشتراكات أو اقتراحات أو تعاون – يسعدني تواصلك.',ct_sup:'دعم العملاء',ft:'© 2026 د. طارق هيكل',ft_priv:'سياسة الخصوصية',
  title:'د. طارق هيكل – طبيب أورام ومطوّر تطبيقات'}};
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -505,7 +505,7 @@ function render(l){
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v!=null)e.textContent=v});
  document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);
  $('#lang').textContent=t.alt;$('#burger').setAttribute('aria-label',t.menu);$('#drawer').setAttribute('aria-label',t.menu);$('#dclose').setAttribute('aria-label',t.close);
- $('#appList').innerHTML=APPS.map(a=>{const x=a[l];return `<article class="app rev in"><div><div class="top"><img src="${a.icon}" alt="${esc(a.name)}" width="68" height="68"><div><h3>${esc(a.name)}</h3><span class="tag">${esc(x.tag)}</span></div></div><p>${esc(x.p)}</p><ul>${x.L.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="chips">${x.C.map((c,i)=>`<span class="chip${i===0?' ok':''}">${esc(c)}</span>`).join('')}</div><a class="go" href="${a.url}">${esc(x.go)} ${ARROW}</a></div><div class="shot"><img src="${a.shot}" alt="${esc(x.alt)}" loading="lazy"></div></article>`}).join('');
+ $('#appList').innerHTML=APPS.map(a=>{const x=a[l];return `<article class="app rev in"><div><div class="top"><img src="${a.icon}" alt="${esc(a.name)}" width="68" height="68"><div><h3>${esc(a.name)}</h3><span class="tag">${esc(x.tag)}</span></div></div><p>${esc(x.p)}</p><ul>${x.L.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="chips">${x.C.map((c,i)=>`<span class="chip${i===0?' ok':''}">${esc(c)}</span>`).join('')}</div><div class="gos"><a class="go" href="${a.url}">${esc(x.go)} ${ARROW}</a>${a.beta?`<a class="go beta" href="/beta/#${a.id}">🧪 ${esc(t.beta_btn)}</a>`:''}</div></div><div class="shot"><img src="${a.shot}" alt="${esc(x.alt)}" loading="lazy"></div></article>`}).join('');
  $('#vals').innerHTML=VALS[l].map(v=>`<div class="val"><i>${v[0]}</i><div><b>${esc(v[1])}</b><span>${esc(v[2])}</span></div></div>`).join('');
  drawQuiz(l);
  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.wa_hi));
