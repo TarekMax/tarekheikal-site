@@ -15,7 +15,7 @@ src = (ROOT / "index.html").read_text(encoding="utf-8")
 
 TITLE = "د. طارق هيكل – طبيب أورام ومطوّر تطبيقات"
 DESC = ("د. طارق هيكل، طبيب أورام ومدير عام مركز علاج الأورام بدمياط ومطوّر تطبيقات: "
-        "Smart Oncotools وSmart Editor والوسيلة وSmart MedSummary للتحضير لامتحانات الترخيص، "
+        "Smart Oncotools وSmart Editor والوسيلة وResearch Data Extractor وSmart MedSummary للتحضير لامتحانات الترخيص، "
         "وقناة الأطفال «حكايات من نور».")
 OG_DESC = "تطبيقات صمّمها طبيب أورام: Smart Oncotools وSmart Editor والوسيلة وSmart MedSummary – مع التصوير الفوتوغرافي وقناة للأطفال."
 
