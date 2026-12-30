@@ -85,10 +85,8 @@ main{margin-top:-28px;padding:0 18px 50px}
 
 <script>
 const APPS=[
- {id:'onco',name:'Smart Oncotools',icon:'/assets/i-onco.webp',pkg:'com.smartoncotools.app',ar:'لأطباء وصيادلة الأورام',en:'For oncology physicians & pharmacists'},
  {id:'medsummary',name:'Smart MedSummary',icon:'/medsummary/icons/icon-192.png',pkg:'com.smartmedsummary.app',ar:'ملخصات وأسئلة لامتحانات الترخيص',en:'Licensing-exam summaries & MCQs'},
- {id:'editor',name:'Smart Editor',icon:'/assets/i-editor.webp',pkg:'com.smarteditor.app',ar:'محرر صور بالذكاء الاصطناعي',en:'AI photo editor'},
- {id:'wasila',name:'الوسيلة · Al-Wasila',icon:'/assets/i-wasila.webp',pkg:'io.github.tarekmax.wasila',ar:'قرآن · أذان · أذكار',en:'Quran · Adhan · Azkar'}
+ {id:'editor',name:'Smart Editor',icon:'/assets/i-editor.webp',pkg:'com.smarteditor.app',ar:'محرر صور بالذكاء الاصطناعي',en:'AI photo editor'}
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('apps').innerHTML=APPS.map(a=>`<div class="app" id="${a.id}">
