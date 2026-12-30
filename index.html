@@ -133,6 +133,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:
 @media(max-width:980px){.grid2.two{grid-template-columns:1fr}}@media(max-width:560px){.sc.feat,.sc.feat.wide{gap:22px;grid-template-columns:1fr}.sc .fs{width:210px;margin:0 auto}}
 .sc h3{margin:0;font-size:21px}
 .badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:#FFF2D6;color:#9A6512;margin-top:4px}
+.badge.ready{background:#DDF3E4;color:#14603A}
 .badge.test{background:var(--navy2);color:var(--gold2)}
 .sc p{color:#33405E;margin:0 0 16px}
 .sc .link{font-weight:700;color:var(--navy2);display:inline-flex;gap:6px;align-items:center;border-bottom:2px solid var(--gold)}
@@ -302,19 +303,19 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
  <div class="head rev"><div class="bq"><img src="/assets/bondoq/quick_check.webp" alt="" aria-hidden="true" loading="lazy" width="195" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_soon"></span></p></div><div class="kick" data-t="c_kick"></div><h2 data-t="c_h"></h2><p class="sub" data-t="c_sub"></p></div>
  <div class="grid2 two">
   <div class="sc feat wide rev"><div>
-   <div class="top"><img src="/assets/i-exposure.webp" alt="Smart Exposure"><div><h3>Smart Exposure</h3><span class="badge test" data-t="test_b"></span></div></div>
+   <div class="top"><img src="/assets/i-exposure.webp" alt="Smart Exposure"><div><h3>Smart Exposure</h3><span class="badge ready" data-t="ready_b"></span></div></div>
    <p data-t="sexp"></p>
    <a class="link wa-exp" target="_blank" rel="noopener"><span data-t="haris_l"></span> →</a>
    </div><img class="fs" src="/assets/s-exposure.webp" alt="Smart Exposure" width="400" height="870" loading="lazy">
   </div>
   <div class="sc feat rev"><div>
-   <div class="top"><img src="/assets/i-storage.webp" alt="Smart Storage"><div><h3>Smart Storage</h3><span class="badge test" data-t="test_b"></span></div></div>
+   <div class="top"><img src="/assets/i-storage.webp" alt="Smart Storage"><div><h3>Smart Storage</h3><span class="badge ready" data-t="ready_b"></span></div></div>
    <p data-t="sst"></p>
    <a class="link wa-sst" target="_blank" rel="noopener"><span data-t="haris_l"></span> →</a>
    </div><img class="fs" src="/assets/s-storage.webp" alt="Smart Storage" width="400" height="600" loading="lazy">
   </div>
   <div class="sc feat rev"><div>
-   <div class="top"><img src="/assets/i-scanner.webp" alt="Smart Scanner"><div><h3>Smart Scanner</h3><span class="badge test" data-t="test_b"></span></div></div>
+   <div class="top"><img src="/assets/i-scanner.webp" alt="Smart Scanner"><div><h3>Smart Scanner</h3><span class="badge ready" data-t="ready_b"></span></div></div>
    <p data-t="ssc"></p>
    <a class="link wa-ssc" target="_blank" rel="noopener"><span data-t="haris_l"></span> →</a>
    </div><img class="fs" src="/assets/s-scanner.webp" alt="Smart Scanner" width="301" height="586" loading="lazy">
@@ -481,7 +482,7 @@ en:{bq_n:'Dr. Bondoq',bq_tap:'Dr. Bondoq – tap me',bq_hero:'Welcome! I’m Dr.
  lead:'I am an oncologist and the General Director of Damietta Oncology Center in Egypt. I design and build apps that help doctors at work – and useful apps for everyone.',
  cta1:'Explore my apps',cta2:'Message me on WhatsApp',s0:'years in oncology',s1:'apps available now',s2:'in development',s3:'doctors have used Smart Oncotools since launch',s4:'Egyptian',
  a_kick:'Available now',a_h:'My apps',a_sub:'Each app has its own page with features, screenshots and release notes.',
- c_kick:'In development',c_h:'Coming soon',c_sub:'The next apps in the family – being tested and built right now.',soon_b:'COMING SOON',test_b:'IN TESTING',haris:'A security and privacy guard for Windows: firewall, intrusion monitoring, three levels of tracking protection and system clean-up – in Arabic and English. Currently being tested on several computers.',haris_l:'Join the testers',haris_wa:'Hello Dr. Tarek, I would like to test Dr. Haris.',
+ c_kick:'In development',c_h:'Coming soon',c_sub:'The next apps in the family – being tested and built right now.',soon_b:'COMING SOON',test_b:'IN TESTING',ready_b:'READY FOR RELEASE',haris:'A security and privacy guard for Windows: firewall, intrusion monitoring, three levels of tracking protection and system clean-up – in Arabic and English. Currently being tested on several computers.',haris_l:'Join the testers',haris_wa:'Hello Dr. Tarek, I would like to test Dr. Haris.',
  sexp:'A long-exposure camera for Android, styled like a classic leather and brass camera. It turns water silky even in daylight without an ND filter, draws light and star trails, hides passers-by in front of landmarks and takes clean night pictures. Saves RAW (DNG) and JPEG, handheld or on a tripod, with an optional timelapse film.',sexp_wa:'Hello Dr. Tarek, I would like to test Smart Exposure.',
  sst:'A photo and file organiser for Android: finds duplicate and similar photos, sorts photos by date and place, compresses videos, and includes a file manager, a private vault and Wi-Fi transfer. Photos are analysed on the phone itself.',sst_wa:'Hello Dr. Tarek, I would like to test Smart Storage.',
  ssc:'A document scanner for Android and Windows: crops, straightens and removes shadows, reads Arabic and English text, and saves searchable PDFs. Optional AI reads handwriting and converts scans to Word or Excel.',ssc_wa:'Hello Dr. Tarek, I would like to test Smart Scanner.',
@@ -507,7 +508,7 @@ ar:{bq_n:'دكتور بندق',bq_tap:'دكتور بندق – المسني',bq_
  lead:'أنا طبيب أورام ومدير عام مركز علاج الأورام بدمياط. أصمّم وأطوّر تطبيقات تساعد الأطباء في عملهم – وتطبيقات مفيدة لكل الناس.',
  cta1:'اكتشف تطبيقاتي',cta2:'راسلني على واتساب',s0:'عاماً في طب الأورام',s1:'تطبيقات متاحة الآن',s2:'قيد التطوير',s3:'طبيباً استخدموا Smart Oncotools منذ الإطلاق',s4:'مصري',
  a_kick:'متاحة الآن',a_h:'تطبيقاتي',a_sub:'لكل تطبيق صفحة خاصة بالمميزات والصور وسجل التحديثات.',
- c_kick:'قيد التطوير',c_h:'قريباً',c_sub:'التطبيقات القادمة في العائلة – قيد التجربة والتطوير الآن.',soon_b:'قريباً',test_b:'تحت التجربة',haris:'حارس الأمان والخصوصية لويندوز: جدار حماية، مراقبة محاولات الاختراق، ثلاث مستويات للحماية من التتبّع وتنظيف النظام – بالعربية والإنجليزية. يتم تجربته الآن على عدة أجهزة.',haris_l:'انضم للمجرّبين',haris_wa:'السلام عليكم د. طارق، عايز أجرّب برنامج د. حارس.',
+ c_kick:'قيد التطوير',c_h:'قريباً',c_sub:'التطبيقات القادمة في العائلة – قيد التجربة والتطوير الآن.',soon_b:'قريباً',test_b:'تحت التجربة',ready_b:'كامل · بانتظار النشر',haris:'حارس الأمان والخصوصية لويندوز: جدار حماية، مراقبة محاولات الاختراق، ثلاث مستويات للحماية من التتبّع وتنظيف النظام – بالعربية والإنجليزية. يتم تجربته الآن على عدة أجهزة.',haris_l:'انضم للمجرّبين',haris_wa:'السلام عليكم د. طارق، عايز أجرّب برنامج د. حارس.',
  sexp:'كاميرا للتعريض الطويل على أندرويد، بشكل الكاميرات الكلاسيكية من الجلد والنحاس. تجعل الماء كالحرير حتى في النهار بدون فلتر ND، وترسم مسارات الضوء والنجوم، وتُخفي المارة من أمام المعالم، وتلتقط صور ليل نقية. تحفظ RAW (DNG) وJPEG، باليد أو على حامل، ومعها فيديو Timelapse اختياري.',sexp_wa:'السلام عليكم د. طارق، عايز أجرّب برنامج Smart Exposure.',
  sst:'منظّم الصور والملفات لأندرويد: يكتشف الصور المكررة والمتشابهة، ويرتّب الصور بالتاريخ والمكان، ويضغط الفيديو، ومعه مدير ملفات وخزنة خاصة ونقل عبر Wi-Fi. تحليل الصور يتم على الموبايل نفسه.',sst_wa:'السلام عليكم د. طارق، عايز أجرّب برنامج Smart Storage.',
  ssc:'ماسح مستندات لأندرويد وويندوز: يقصّ الصفحة ويعدلها ويزيل الظلال، ويقرأ النص العربي والإنجليزي، ويحفظ PDF قابلاً للبحث. وبالذكاء الاصطناعي (اختياري) يقرأ خط اليد ويحوّل الصفحات إلى Word أو Excel.',ssc_wa:'السلام عليكم د. طارق، عايز أجرّب برنامج Smart Scanner.',
