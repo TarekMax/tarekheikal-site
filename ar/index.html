@@ -201,9 +201,9 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:
 .val b{display:block;margin-bottom:2px}
 .val span{color:var(--mut);font-size:15px}
 .center{display:flex;gap:16px;align-items:center;margin-top:22px;background:var(--navy);color:#fff;border-radius:18px;padding:16px 18px}
-.clogo{position:relative;flex:none;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px var(--gold)}
-.clogo svg{width:34px;height:34px}
-.clogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.clogo{position:relative;flex:none;width:96px;height:96px;padding:6px;border-radius:20px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px var(--gold)}
+.clogo img{width:100%;height:100%;object-fit:contain}
+.center em{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:14px;color:var(--gold2);text-decoration:underline;text-underline-offset:4px}
 .center b{display:block;font-size:16.5px}.center span{color:#C9D3EA;font-size:14px}
 /* research & press */
 .rp{margin-top:46px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:0 10px 30px rgba(14,26,51,.05)}
@@ -256,6 +256,58 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
 @keyframes bqHeart{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1;transform:translate(var(--x),-12px) scale(1.1)}100%{opacity:0;transform:translate(calc(var(--x)*2),-70px) scale(.9)}}
 @media(max-width:600px){.bq img{height:80px}.bqb{font-size:14.5px;margin-bottom:18px}}
 @media(prefers-reduced-motion:reduce){.bq img{transition:none;animation:none!important}.bqb{transition:opacity .2s;transform:none}.bqh{display:none}}
+
+/* ===== حركة وتقصير الصفحة على الموبايل (ديسمبر 2026) ===== */
+.mb{display:none}
+.arr{display:inline-block;font-style:normal}[dir=rtl] .arr{transform:scaleX(-1)}
+.prog{position:absolute;inset:auto 0 -1px 0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:0 50%}
+[dir=rtl] .prog{transform-origin:100% 50%}
+.links a{position:relative}.links a.cur{color:var(--gold2)}
+.links a::after{content:"";position:absolute;inset:auto 0 -6px 0;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.links a.cur::after{transform:none}
+.glow{position:absolute;z-index:0;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(232,181,74,.20),transparent 65%);inset-inline-start:-160px;bottom:-240px}
+.glow.b{background:radial-gradient(circle,rgba(74,126,232,.30),transparent 65%);inset-inline-start:26%;bottom:auto;top:-260px}
+.app,.sc,.pc{--mx:50%;--my:-40%}
+.app::after,.sc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx) var(--my),rgba(232,181,74,.17),transparent 70%)}
+.sc{position:relative}
+.btn.gold,.go.beta{position:relative;overflow:hidden}
+.btn.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%)}
+@media(hover:hover){.app:hover::after,.sc:hover::after{opacity:1}.btn.gold:hover::after{transform:translateX(120%);transition:transform .7s}
+ .app,.sc,.pc{transition:opacity .7s,transform .5s,box-shadow .3s}.app.in:hover,.sc.in:hover,.pc.in:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(14,26,51,.14)}
+ .shot{transition:transform .25s ease-out}}
+@media(prefers-reduced-motion:no-preference){
+ .glow{animation:drift 16s ease-in-out infinite alternate}.glow.b{animation-duration:21s;animation-direction:alternate-reverse}
+ @keyframes drift{to{transform:translate(90px,-50px) scale(1.15)}}
+ h1 em{background-image:linear-gradient(100deg,var(--gold) 0 38%,#FFF6DC 50%,var(--gold2) 62% 100%);background-size:260% 100%;animation:shine 7s ease-in-out 1.2s infinite}
+ @keyframes shine{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+ .hero .pill,.hero h1,.hero .role,.hero .lead,.hero .btns,.hero .stats{animation:up .7s cubic-bezier(.2,.8,.3,1) backwards}
+ .hero h1{animation-delay:.07s}.hero .role{animation-delay:.14s}.hero .lead{animation-delay:.2s}.hero .btns{animation-delay:.27s}.hero .stats{animation-delay:.34s}
+ @keyframes up{from{opacity:0;transform:translateY(18px)}}
+}
+@media(prefers-reduced-motion:reduce){.app,.sc,.pc,.shot,.rev,.btn,.links a::after{transition:none}}
+@media(max-width:760px){
+ section{padding:52px 0}.head{margin-bottom:24px}.apps{gap:14px}
+ .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;margin-top:28px}.stats b{font-size:25px}.stats span{font-size:12.5px;line-height:1.45;display:block}
+ .stats>div:nth-child(4){grid-column:span 2}
+ .app{padding:20px}.app .top{gap:12px;margin-bottom:10px}.app .top img{width:54px;height:54px;border-radius:15px}.app h3{font-size:20px;line-height:1.3}
+ .app p,.sc p{font-size:15px;line-height:1.7;margin-bottom:10px}
+ .app:not(.open) p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .app:not(.open) .xt{display:none}
+ .grid2,.grid2.two{gap:12px}.grid2.two{margin-bottom:12px}.sc{padding:18px}.sc .top{margin-bottom:8px}.sc .top img,.sc .top svg{width:48px;height:48px;border-radius:13px}.sc h3{font-size:18px}
+ .sc:not(.open) p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.sc:not(.open) .fs{display:none}
+ .sc.feat,.sc.feat.wide{gap:10px}
+ .mb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;margin:0 0 6px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--navy2);cursor:pointer}
+ .mb::after{content:"";width:8px;height:8px;border:solid var(--goldd);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.mb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+ .gos .go{flex:1 1 auto;justify-content:center;padding:12px 14px;font-size:14.5px}
+ .ms-feat{grid-template-columns:1fr 1fr;gap:8px}.ms-feat div{padding:12px}.ms-feat span{font-size:12.5px;line-height:1.6;display:block}
+ .vals{grid-template-columns:1fr 1fr;gap:10px}.val{flex-direction:column;gap:6px;padding:14px}.val span{font-size:13.5px;line-height:1.6;display:block}
+ .sc .mb{margin-inline-end:20px}
+ .head .bq,.ms .bq,.gal .bq,.about .bq{margin-bottom:-22px}.bq img{height:72px}.bqb{margin-bottom:30px;font-size:13.5px;padding:8px 13px 9px}.hero .bq{margin:22px 0 0}
+ .hero .btns{gap:10px}.hero .btns .btn{flex:1 1 40%;justify-content:center;padding:13px 10px;font-size:14px}.hero .btns .btn.gold{flex-basis:100%;font-size:15.5px}
+ .gal .gcam{display:none}
+ .about{gap:26px}.avatar{width:120px;height:120px;margin-bottom:18px}.sub{font-size:16px}
+ .gal{padding:26px 20px;gap:18px}.rp{padding:22px 18px;margin-top:26px}.contact{padding:34px 18px}
+}
 </style>
 </head>
 <body>
@@ -264,7 +316,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
  <nav class="links"><a href="#apps" data-t="n_apps"></a><a href="#soon" data-t="n_soon"></a><a href="#medsummary">MedSummary</a><a href="#gallery" data-t="n_gal"></a><a href="#more" data-t="n_more"></a><a href="#about" data-t="n_about"></a><a href="#contact" data-t="n_contact"></a></nav>
  <button class="lang" id="lang" type="button"></button>
  <button class="burger" id="burger" type="button" aria-controls="drawer" aria-expanded="false"><span></span><span></span><span></span></button>
-</div></header>
+</div><i class="prog" aria-hidden="true"></i></header>
 
 <div class="scrim" id="scrim"></div>
 <nav class="drawer" id="drawer">
@@ -272,7 +324,7 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
  <a href="#apps" data-t="n_apps"></a><a href="#medsummary">MedSummary</a><a href="#gallery" data-t="n_gal"></a><a href="#about" data-t="n_about"></a><a href="#contact" data-t="n_contact"></a>
 </nav>
 
-<section class="hero" id="top" style="padding-top:84px"><div class="hero-bg"><img src="/assets/hero.webp" alt="Dr. Tarek Heikal" width="1500" height="1180"></div><div class="wrap">
+<section class="hero" id="top" style="padding-top:84px"><div class="hero-bg"><img src="/assets/hero.webp" alt="Dr. Tarek Heikal" width="1500" height="1180"></div><i class="glow" aria-hidden="true"></i><i class="glow b" aria-hidden="true"></i><div class="wrap">
  <div>
   <span class="pill"><i></i><span data-t="pill"></span></span>
   <h1 data-h="h1"></h1>
@@ -322,17 +374,17 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
   <div class="sc rev">
    <div class="top"><img src="/assets/i-haris.svg" alt="Dr. Haris"><div><h3>Dr. Haris · د. حارس</h3><span class="badge test" data-t="test_b"></span></div></div>
    <p data-t="haris"></p>
-   <a class="link wa-haris" target="_blank" rel="noopener"><span data-t="haris_l"></span> →</a>
+   <a class="link wa-haris" target="_blank" rel="noopener"><span data-t="haris_l"></span> <i class="arr" aria-hidden="true">→</i></a>
   </div>
   <div class="sc rev">
    <div class="top"><img src="/assets/i-ack.webp" alt="Acute Care Kit"><div><h3>Acute Care Kit</h3><span class="badge" data-t="soon_b"></span></div></div>
    <p data-t="ack"></p>
-   <a class="link" href="https://tarekmax.github.io/acute-care-kit/about/" target="_blank" rel="noopener"><span data-t="ack_l"></span> →</a>
+   <a class="link" href="https://tarekmax.github.io/acute-care-kit/about/" target="_blank" rel="noopener"><span data-t="ack_l"></span> <i class="arr" aria-hidden="true">→</i></a>
   </div>
   <div class="sc rev">
    <div class="top"><img src="/assets/i-medcalc.svg" alt="Smart MedCalc"><div><h3>Smart MedCalc</h3><span class="badge" data-t="soon_b"></span></div></div>
    <p data-t="mc"></p>
-   <a class="link wa-mc" target="_blank" rel="noopener"><span data-t="mc_l"></span> →</a>
+   <a class="link wa-mc" target="_blank" rel="noopener"><span data-t="mc_l"></span> <i class="arr" aria-hidden="true">→</i></a>
   </div>
  </div>
 </div></section>
@@ -406,11 +458,10 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
 <section id="about"><div class="wrap">
  <div class="about">
   <div class="rev"><div class="avatar"><img src="/assets/avatar.webp" alt="Dr. Tarek Heikal" loading="lazy" width="400" height="400"></div><div class="bq"><img src="/assets/bondoq/question.webp" alt="" aria-hidden="true" loading="lazy" width="211" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_about"></span></p></div><div class="kick" data-t="b_kick"></div><h2 data-t="b_h"></h2><p class="sub" data-t="b_p1" style="margin-bottom:14px"></p><p class="sub" data-t="b_p2"></p>
-   <div class="center">
-    <!-- Center logo: put the official logo file at /assets/center-logo.webp and it appears here automatically -->
-    <span class="clogo"><svg viewBox="0 0 24 24" fill="none" stroke="#0F2554" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z"/><path d="M12 11v5M9.5 13.5h5" stroke="#B7791F"/></svg><img src="/assets/center-logo.webp" alt="Damietta Oncology Center logo" onerror="this.remove()"></span>
-    <div><b data-t="ctr_name"></b><span data-t="ctr_role"></span></div>
-   </div>
+   <a class="center" href="https://damiettacancer.org/" target="_blank" rel="noopener">
+    <span class="clogo"><img src="/assets/center-logo.webp" alt="" width="266" height="266" loading="lazy"></span>
+    <span class="ctx"><b data-t="ctr_name"></b><span data-t="ctr_role"></span><em data-t="ctr_go"></em></span>
+   </a>
   </div>
   <div class="vals rev" id="vals"></div>
  </div>
@@ -458,8 +509,8 @@ const APPS=[
   en:{tag:'Quran · Adhan · Azkar',p:'A free Quran companion whose mushaf pages turn like a real book – completely free, with no ads. A sadaqa jariya.',L:['Uthmani mushaf with realistic page-turning','Tafsir al-Muyassar and tajweed colours','Prayer times with full adhan in 7 voices, and qibla','Azkar, Hisn al-Muslim, hadith and Seerah'],C:['Android · Google Play','Web app','Free · no ads'],go:'Visit Al-Wasila',alt:'Al-Wasila mushaf page showing the opening of Surat Al-Baqarah with tajweed colours'},
   ar:{tag:'قرآن · أذان · أذكار',p:'رفيقك مع القرآن بمصحف تتقلّب صفحاته كأنك تمسك مصحفاً حقيقياً – مجاني بالكامل وبدون إعلانات، صدقة جارية.',L:['مصحف بالرسم العثماني بتقليب صفحات حقيقي','التفسير الميسّر وألوان أحكام التجويد','مواقيت الصلاة بالأذان بـ 7 أصوات واتجاه القبلة','الأذكار وحصن المسلم والأحاديث والسيرة النبوية'],C:['أندرويد · Google Play','نسخة ويب','مجاني · بدون إعلانات'],go:'زُر صفحة الوسيلة',alt:'صفحة من مصحف الوسيلة تعرض بداية سورة البقرة بألوان أحكام التجويد'}},
  {id:'rafeeq',name:'رفيق · Rafeeq',icon:'/assets/i-rafeeq.webp',shot:'/assets/s-rafeeq.webp',url:'https://rafeeq.damiettacancer.org/',
-  en:{tag:'Cancer patient support · Damietta Oncology Center',p:'A free guide for cancer patients and their families in simple Arabic: when all is well, when to call the doctor and when to go to the ER. An initiative of Damietta Oncology Center to support cancer patients.',L:['“How do you feel?”: every symptom in traffic-light colours – ER now, call your doctor, or expected','Side effects of chemotherapy, radiotherapy, surgery and radioactive iodine','Cancer types, scans and tests, early detection and prevention','One-tap ambulance call (123), large text, no sign-up'],C:['Web app','Installs on your phone','Free · العربية'],go:'Open Rafeeq',alt:'Rafeeq home screen: an initiative of Damietta Oncology Center to support cancer patients'},
-  ar:{tag:'دعم مرضى الأورام · مركز أورام دمياط',p:'دليل مجاني لمرضى الأورام وأسرهم بالعربي البسيط: إمتى تطمّن، وإمتى تكلّم دكترك، وإمتى تروح الطوارئ. مبادرة مركز الأورام بدمياط لدعم مرضى الأورام.',L:['«حاسس بإيه؟»: كل عَرَض بألوان إشارة المرور – طوارئ، كلّم دكترك، أو متوقع وبيعدّي','الأعراض الجانبية للعلاج الكيماوي والإشعاعي والجراحة واليود المشع','أنواع الأورام والأشعة والفحوصات والكشف المبكر والوقاية','اتصال بالإسعاف 123 بلمسة واحدة، وخط كبير، وبدون تسجيل'],C:['نسخة ويب','تتثبّت على الموبايل','مجاني · العربية'],go:'افتح رفيق',alt:'الشاشة الرئيسية لرفيق: مبادرة مركز الأورام بدمياط لدعم مرضى الأورام'}},
+  en:{tag:'Cancer patient support · Damietta Oncology Center',p:'A free guide for cancer patients and their families in simple words, in Arabic, English and French: when all is well, when to call the doctor and when to go to the ER. An initiative of Damietta Oncology Center to support cancer patients.',L:['“How do you feel?”: every symptom in traffic-light colours – ER now, call your doctor, or expected','Side effects of chemotherapy, radiotherapy, surgery and radioactive iodine','Cancer types, scans and tests, early detection and prevention','One-tap ambulance call (123), large text, no sign-up'],C:['Web app','Installs on your phone','Free · العربية · English · Français'],go:'Open Rafeeq',alt:'Rafeeq home screen: an initiative of Damietta Oncology Center to support cancer patients'},
+  ar:{tag:'دعم مرضى الأورام · مركز علاج الأورام بدمياط',p:'دليل مجاني لمرضى الأورام وأسرهم بكلام بسيط، بالعربي والإنجليزي والفرنساوي: إمتى تطمّن، وإمتى تكلّم دكترك، وإمتى تروح الطوارئ. مبادرة مركز علاج الأورام بدمياط لدعم مرضى الأورام.',L:['«حاسس بإيه؟»: كل عَرَض بألوان إشارة المرور – طوارئ، كلّم دكترك، أو متوقع وبيعدّي','الأعراض الجانبية للعلاج الكيماوي والإشعاعي والجراحة واليود المشع','أنواع الأورام والأشعة والفحوصات والكشف المبكر والوقاية','اتصال بالإسعاف 123 بلمسة واحدة، وخط كبير، وبدون تسجيل'],C:['نسخة ويب','تتثبّت على الموبايل','مجاني · العربية · English · Français'],go:'افتح رفيق',alt:'الشاشة الرئيسية لرفيق: مبادرة مركز علاج الأورام بدمياط لدعم مرضى الأورام'}},
  {id:'research',ask:1,name:'Research Data Extractor',icon:'/assets/i-research.webp',shot:'/assets/s-research.webp',url:'/research/',
   en:{tag:'For clinical researchers & hospitals',p:'Turns paper patient files into a research-ready Excel database. Photograph the pages or open a PDF, Claude reads them, and you review every value. It can be tailored to any type of medical research.',L:['Tailored to your study: choose the fields, add your own, or ask for a custom version','Reads printed and handwritten pages in Arabic and English','Phone and Windows versions that share the same records through Google Drive','Excel, PDF and Word reports, treatment response and survival curves'],C:['By direct request','Android','Windows 10 / 11'],go:'See the details',wa:'Request on WhatsApp',ml:'Request by email',msg:'Hello Dr. Tarek, I would like Research Data Extractor.\nResearch topic: \nVersion (phone / Windows): ',alt:'Research Data Extractor home screen with an example study of 10 fictional patients'},
   ar:{tag:'للباحثين والمستشفيات',p:'يحوّل ملفات المرضى الورقية إلى قاعدة بيانات Excel جاهزة للبحث. صوّر الصفحات أو افتح ملف PDF، فيقرأها Claude وتراجع أنت كل قيمة. ويمكن تفصيله على أي نوع بحث طبي.',L:['يتفصّل على دراستك: اختر البيانات المطلوبة وأضف بياناتك، أو اطلب نسخة مخصصة','يقرأ الصفحات المطبوعة والمكتوبة بخط اليد بالعربية والإنجليزية','نسخة موبايل ونسخة ويندوز تعملان على نفس السجلات عبر Google Drive','تقارير Excel وPDF وWord، ونسب الاستجابة للعلاج ومنحنيات البقاء'],C:['بالتواصل المباشر','أندرويد','ويندوز 10 / 11'],go:'التفاصيل',wa:'اطلبه على واتساب',ml:'اطلبه بالإيميل',msg:'السلام عليكم د. طارق، أريد برنامج Research Data Extractor.\nنوع البحث: \nالنسخة (موبايل / ويندوز): ',alt:'الشاشة الرئيسية لبرنامج Research Data Extractor مع دراسة مثال بها 10 مرضى غير حقيقيين'}},
@@ -491,7 +542,7 @@ en:{bq_n:'Dr. Bondoq',bq_tap:'Dr. Bondoq – tap me',bq_hero:'Welcome! I’m Dr.
  k_kick:'Kids channel on YouTube',k_h:'Hekayat Men Nour · حكايات من نور',k_sub:'Stories of the Prophets for children, told in a fun and engaging way. Subscribe and watch with your kids.',k_btn:'Watch on YouTube',k_soon:'Channel link coming soon',
  b_kick:'About me',b_h:'A doctor who builds apps',b_p1:'I am Dr. Tarek Mohamed Heikal, General Director of Damietta Oncology Center (Egyptian Ministry of Health), and I have worked in oncology for about 28 years. My apps grow out of that experience: practical tools that save doctors time and support better decisions at the bedside.',
  b_p2:'Beyond medicine, I am a photographer well known in Damietta and across Egypt, with many exhibitions and art awards to my name. I love drawing and artistic design, and I design software and websites – from a Quran companion to an AI photo editor – and produce videos for children.',
- ctr_name:'Damietta Oncology Center',ctr_role:'General Director · Egyptian Ministry of Health',
+ ctr_name:'Damietta Oncology Center',ctr_role:'General Director · Egyptian Ministry of Health',ctr_go:'Visit the center’s website',m_more:'Details',m_less:'Hide details',
  rp_kick:'Research & press',rp_h:'Published research and media',pr_t:'Youm7 interview with Dr. Tarek Heikal',pr_s:'Profile interview on the center’s free-treatment initiatives and expansion · Dec 2022 · in Arabic',
  ms_badge:'COMING SOON',ms_kick:'For medical licensing exams',ms_sub:'Organised disease summaries for every specialty, built on the latest international guidelines – with clear differential diagnosis tables and original exam-style questions. From a doctor, for doctors.',
  ms_f1:'Latest guidelines',ms_f1s:'Every topic cites its guideline and year: NICE, ESMO, EASL, ADA…',ms_f2:'Real exam formats',ms_f2s:'Single best answer, EXCEPT, select-all and 5-question patient cases – every option explained.',
@@ -517,7 +568,7 @@ ar:{bq_n:'دكتور بندق',bq_tap:'دكتور بندق – المسني',bq_
  k_kick:'قناة الأطفال على يوتيوب',k_h:'حكايات من نور',k_sub:'قصص الأنبياء للأطفال بأسلوب ممتع ومشوّق. اشترك وشاهدها مع أولادك.',k_btn:'شاهد على يوتيوب',k_soon:'رابط القناة قريباً',
  b_kick:'من أنا',b_h:'طبيب يصنع التطبيقات',b_p1:'أنا د. طارق محمد هيكل، مدير عام مركز علاج الأورام بدمياط التابع لوزارة الصحة المصرية، وأعمل في مجال طب الأورام منذ نحو 28 عاماً. من هذه الخبرة تولد تطبيقاتي: أدوات عملية توفّر وقت الطبيب وتدعم قراراته بجانب المريض.',
  b_p2:'وبعيداً عن الطب، أنا مصوّر فوتوغرافي معروف في دمياط ومصر، شاركت في العديد من المعارض وفزت بكثير من الجوائز الفنية، وأهوى الرسم والتصميم الفني، وأصمّم البرامج والمواقع – من رفيق للقرآن الكريم إلى محرر صور بالذكاء الاصطناعي – وأنتج فيديوهات للأطفال.',
- ctr_name:'مركز علاج الأورام بدمياط',ctr_role:'المدير العام · وزارة الصحة المصرية',
+ ctr_name:'مركز علاج الأورام بدمياط',ctr_role:'المدير العام · وزارة الصحة المصرية',ctr_go:'زُر موقع المركز',m_more:'التفاصيل',m_less:'إخفاء التفاصيل',
  rp_kick:'أبحاث وصحافة',rp_h:'أبحاث منشورة وظهور إعلامي',pr_t:'حوار «اليوم السابع» مع د. طارق هيكل',pr_s:'حوار عن مبادرات العلاج المجاني بالمركز ومشروع التوسعات · ديسمبر 2022',
  ms_badge:'قريباً',ms_kick:'لامتحانات الترخيص والزمالة الطبية',ms_sub:'ملخصات منظمة لكل التخصصات بأحدث الإرشادات العالمية، مع جداول تشخيص تفريقي واضحة وأسئلة أصلية بنفس أسلوب الامتحان – من طبيب لطبيب.',
  ms_f1:'أحدث الإرشادات',ms_f1s:'كل موضوع مربوط باسم الإرشاد وسنته: NICE وESMO وEASL وADA…',ms_f2:'نفس أسلوب الامتحان',ms_f2s:'Single best و EXCEPT واختيار متعدد وحالات كاملة بخمسة أسئلة – وكل اختيار عليه شرح.',
@@ -538,7 +589,7 @@ function render(l){
  document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v!=null)e.textContent=v});
  document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t[e.dataset.h]);
  $('#lang').textContent=t.alt;$('#burger').setAttribute('aria-label',t.menu);$('#drawer').setAttribute('aria-label',t.menu);$('#dclose').setAttribute('aria-label',t.close);
- $('#appList').innerHTML=APPS.map(a=>{const x=a[l];return `<article class="app rev in"><div><div class="top"><img src="${a.icon}" alt="${esc(a.name)}" width="68" height="68"><div><h3>${esc(a.name)}</h3><span class="tag">${esc(x.tag)}</span></div></div><p>${esc(x.p)}</p><ul>${x.L.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="chips">${x.C.map((c,i)=>`<span class="chip${i===0?' ok':''}">${esc(c)}</span>`).join('')}</div><div class="gos">${a.ask?`<a class="go" href="https://wa.me/${WA}?text=${encodeURIComponent(x.msg)}" target="_blank" rel="noopener">${esc(x.wa)}</a><a class="go" href="mailto:info@tarekheikal.com?subject=Research%20Data%20Extractor&body=${encodeURIComponent(x.msg)}">${esc(x.ml)}</a>`:""}<a class="go${a.ask?" beta":""}" href="${a.url}">${esc(x.go)} ${ARROW}</a>${a.play?`<a class="go play" href="https://play.google.com/store/apps/details?id=${a.play}" target="_blank" rel="noopener">${GP} ${esc(t.gp_btn)}</a>`:''}${a.beta?`<a class="go beta" href="/beta/#${a.id}">🧪 ${esc(t.beta_btn)}</a>`:''}</div></div><div class="shot"><img src="${a.shot}" alt="${esc(x.alt)}" loading="lazy"></div></article>`}).join('');
+ $('#appList').innerHTML=APPS.map(a=>{const x=a[l];return `<article class="app rev"><div><div class="top"><img src="${a.icon}" alt="${esc(a.name)}" width="68" height="68"><div><h3>${esc(a.name)}</h3><span class="tag">${esc(x.tag)}</span></div></div><p>${esc(x.p)}</p><div class="xt" id="xt-${a.id}"><ul>${x.L.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div class="chips">${x.C.map((c,i)=>`<span class="chip${i===0?' ok':''}">${esc(c)}</span>`).join('')}</div></div><button class="mb" type="button" aria-expanded="false" aria-controls="xt-${a.id}">${esc(t.m_more)}</button><div class="gos">${a.ask?`<a class="go" href="https://wa.me/${WA}?text=${encodeURIComponent(x.msg)}" target="_blank" rel="noopener">${esc(x.wa)}</a><a class="go" href="mailto:info@tarekheikal.com?subject=Research%20Data%20Extractor&body=${encodeURIComponent(x.msg)}">${esc(x.ml)}</a>`:""}<a class="go${a.ask?" beta":""}" href="${a.url}">${esc(x.go)} ${ARROW}</a>${a.play?`<a class="go play" href="https://play.google.com/store/apps/details?id=${a.play}" target="_blank" rel="noopener">${GP} ${esc(t.gp_btn)}</a>`:''}${a.beta?`<a class="go beta" href="/beta/#${a.id}">🧪 ${esc(t.beta_btn)}</a>`:''}</div></div><div class="shot"><img src="${a.shot}" alt="${esc(x.alt)}" loading="lazy"></div></article>`}).join('');
  $('#vals').innerHTML=VALS[l].map(v=>`<div class="val"><i>${v[0]}</i><div><b>${esc(v[1])}</b><span>${esc(v[2])}</span></div></div>`).join('');
  drawQuiz(l);
  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t.wa_hi));
@@ -604,6 +655,30 @@ document.querySelectorAll('.bq').forEach(q=>{
  im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
  im.addEventListener('animationend',()=>im.classList.remove('m1','m2','m3'));
 });
+}
+</script>
+<script>
+/* الحركة وأزرار «التفاصيل» — كود خاص بالموقع بدون مكتبات */
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),t=T[PAGE],all=s=>[...document.querySelectorAll(s)];
+/* «قريباً»: زر تفاصيل على الموبايل */
+all('.sc').forEach((c,i)=>{const p=c.querySelector('p');if(!p)return;p.id='sc-p'+i;const b=document.createElement('button');b.className='mb';b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',p.id);b.textContent=t.m_more;p.after(b)});
+document.addEventListener('click',e=>{const b=e.target.closest('.mb');if(!b)return;const c=b.closest('.app,.sc'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?t.m_less:t.m_more});
+/* الأرقام تعدّ مرة واحدة عند ظهورها */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,m=/^(\d+)(.*)$/.exec(el.textContent);if(!m||RM.matches)return;
+ const n=+m[1],t0=performance.now(),d=1100;const f=x=>{const k=Math.min(1,(x-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+m[2];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+all('.stats b').forEach(b=>{const x=b.querySelector('bdi')||b;if(/^\d+\+?$/.test(x.textContent.trim()))cio.observe(x)});
+/* البطاقات المتجاورة تظهر بالتتابع */
+all('.grid2,.more').forEach(g=>[...g.children].forEach((c,i)=>{c.style.transitionDelay=i*80+'ms';setTimeout(()=>c.classList.contains('in')&&(c.style.transitionDelay=''),1600);c.addEventListener('transitionend',()=>c.style.transitionDelay='',{once:true})}));
+/* شريط التقدّم والقسم الحالي في القائمة */
+const bar=document.querySelector('.prog'),links=all('.links a'),secs=links.map(a=>document.querySelector(a.getAttribute('href')));let q=0;
+const upd=()=>{q=0;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;let cur=-1,best=-1e9;secs.forEach((s,i)=>{if(!s)return;const y=s.getBoundingClientRect().top-innerHeight*.35;if(y<=0&&y>best){best=y;cur=i}});links.forEach((a,i)=>a.classList.toggle('cur',i===cur))};
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
+/* الماوس: ضوء ذهبي يتبعه، والموبايل المصوّر يميل بهدوء */
+if(matchMedia('(hover:hover)').matches)all('.app,.sc').forEach(c=>{const s=c.querySelector('.shot');
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+  if(s&&!RM.matches)s.style.transform=`perspective(800px) rotateY(${((x/r.width-.5)*10).toFixed(1)}deg) rotateX(${((.5-y/r.height)*6).toFixed(1)}deg)`});
+ c.addEventListener('pointerleave',()=>{if(s)s.style.transform=''})});
 }
 </script>
 </body>
