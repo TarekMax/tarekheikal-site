@@ -19,8 +19,8 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 </style><meta name="description" content="لعبة جحا والحمار في شوارع مصر: ١٤ مغامرة ومن غير أي دفع. العبها من المتصفح على الموبايل أو الكمبيوتر.">
 <link rel="canonical" href="https://tarekheikal.com/juha/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:url" content="https://tarekheikal.com/juha/">
 <meta property="og:title" content="جحا نزل مصر"><meta property="og:description" content="١٤ مغامرة مع جحا والحمار في مصر. العبها ببلاش من المتصفح.">
-<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg?v=0.9.18"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon-192.png?v=0.9.18"><link rel="apple-touch-icon" href="icon-192.png?v=0.9.18"><link rel="manifest" href="manifest.webmanifest?v=0.9.18"><meta name="theme-color" content="#141a45">
+<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg?v=1.0.0"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png?v=1.0.0"><link rel="apple-touch-icon" href="icon-192.png?v=1.0.0"><link rel="manifest" href="manifest.webmanifest?v=1.0.0"><meta name="theme-color" content="#141a45">
 </head><body>
 <style>
 #stage{position:fixed;inset:0}
@@ -69,6 +69,7 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 @keyframes pl{to{transform:scale(1.09)}}
 #inn{background:#1f8a5b;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;width:100%}
 .yt{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:16px;background:#5a2a16;color:#fff4dc;text-decoration:none;text-align:start;line-height:1.35;font-size:15px}.yt img{width:54px;height:54px;border-radius:50%;border:2px solid #ffcf6b}.yt b{display:block;font:400 22px/1.2 Lalezar,sans-serif;color:#ffe08a}
+#pv{color:#7a1020;font-size:15px;padding:12px}
 #sign{position:absolute;inset:auto 0 12px;text-align:center;font-size:15px;direction:ltr;pointer-events:none}
 #sign b{color:var(--gold)}
 
@@ -127,8 +128,8 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 <div id="intro" class="screen" hidden><div class="card"><h2 id="int"></h2><canvas id="ic"></canvas><img id="il" src="lens.jpg" alt="لوجو مجموعة عدسة دمياط" hidden style="width:104px;height:104px;border-radius:16px;border:3px solid #ffcf4a;background:#fff"><p id="inx"></p><p id="inn"></p><p id="inb"></p><div class="dif"></div><div class="row"><button id="ing">يلا بينا</button><button id="inc" class="alt">رجوع</button></div></div></div>
 <div id="pause" class="screen" hidden><div class="card"><h2>الحمار واقف يستريح</h2><div class="row"><button id="res">كمّل</button><button id="quit" class="alt">الرئيسية</button></div></div></div>
 <div id="over" class="screen" hidden><div class="card"><h2 id="ot"></h2><div id="ost"></div><div class="big" id="om"></div><p id="ob"></p><figure id="of" hidden style="margin:0;width:100%"><img id="ofi" alt="من تصوير طارق هيكل في البرلس" style="display:block;width:100%;border-radius:10px;border:5px solid #2a1a14;box-sizing:border-box"><figcaption style="font-weight:700;color:#a53214;padding-top:6px">من بحيرة البرلس. تصوير: طارق هيكل</figcaption></figure><div class="tale" id="os"></div><div id="oy" style="width:100%"><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>شوف حكايات جحا على يوتيوب</span></a></div><div class="row"><button id="cont" hidden></button><button id="next">المغامرة الجاية</button><button id="again">مرة كمان</button><button id="hm" class="alt">الخريطة</button></div></div></div>
-<div id="book" class="screen" hidden><div class="card"><h2>نوادر جحا</h2><p id="bp"></p><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>حكايات جحا والأمثال بالصوت والصورة</span></a><div id="list"></div><button id="cl">رجوع</button></div></div>
+<div id="book" class="screen" hidden><div class="card"><h2>نوادر جحا</h2><p id="bp"></p><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>حكايات جحا والأمثال بالصوت والصورة</span></a><div id="list"></div><button id="cl">رجوع</button><a id="pv" href="https://tarekheikal.com/juha/privacy/" target="_blank" rel="noopener">سياسة الخصوصية</a></div></div>
 <div id="sign">tarekheikal<b>.com</b></div></div>
 <script>if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}</script>
-<script src="art.js?v=0.9.18"></script>
-<script src="game.js?v=0.9.18"></script></body></html>
+<script src="art.js?v=1.0.0"></script>
+<script src="game.js?v=1.0.0"></script></body></html>
