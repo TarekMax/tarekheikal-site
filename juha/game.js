@@ -317,6 +317,7 @@ const frame=t=>{Art.clock(t);let d=Math.min(.05,(t-last)/1000);last=t;requestAni
 window.juhaBack=()=>{if(mode==='home')return'exit';if(mode==='play')pause();else if(mode==='pause')resume();else if(mode==='intro'||mode==='over')map();else home();return'ok'};
 window.juhaPause=()=>{pause();try{ac&&ac.suspend()}catch(e){}};
 window.juhaWake=()=>{if(ac)wake()};addEventListener('pointerdown',()=>{if(ac&&ac.state!=='running')wake()});
+const ln=new Image();ln.onload=()=>{Art.setLens(ln);mapDone=false;size()};ln.src='lens.jpg';[1,2,3].forEach(k=>{const p=new Image();p.onload=()=>{Art.setPhoto(k-1,p);mapDone=false;size()};p.src='photo'+k+'.jpg'});const lg=new Image();lg.onload=()=>{Art.setLogo(lg);mapDone=false;size()};lg.src='logo.jpg';
 show('home');/* signs are baked into the scenery, so repaint it once the lettering has arrived */
 if(document.fonts)Promise.all([document.fonts.load('20px Lalezar','جحا'),document.fonts.load("700 15px 'Baloo Bhaijaan 2'",'جحا')]).then(()=>{mapDone=false;size()}).catch(()=>{});requestAnimationFrame(frame);
 }
