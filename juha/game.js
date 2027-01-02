@@ -49,6 +49,8 @@ const DIF=[{n:'سهل',t:'أبطأ، وقلبين زيادة، وتكمّل من
 const D=()=>DIF[S.dif]||DIF[1],LEN=2,goal=()=>endless?LV[lvl].goal:LV[lvl].goal*LEN;
 const lv=()=>LV[lvl].ez||Math.min(8,lvl*.75);
 const feat=k=>lvl>=k||star(k-1)>0;
+/* saves from before the two switches: muted meant music too */
+if(!S.two){if(S.mute)S.nomus=1;S.two=1}
 const save=()=>{try{localStorage.setItem('juha1',JSON.stringify(S))}catch(e){}};
 const open=()=>Math.min(TALES.length,Math.floor(S.total/NEED)),taleHTML=t=>`<b>${t[0]}</b>${t[1]}<em>${t[2]}</em>`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -62,7 +64,7 @@ let pxo=0;const PX=()=>(wide?Math.min(W*.175,240):W*.07)+pxo;
 
 /* sound */
 let ac=null,nextN=0,step=0;
-const tone=(f,t,d,v,type='triangle',to)=>{if(!ac||S.mute)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)};
+let noteOn=false;const tone=(f,t,d,v,type='triangle',to)=>{if(!ac||S.mute&&!noteOn)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)};
 const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!bus){buses();need('fx')}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}};
 const seq=(a,g,d,v,ty)=>a.forEach((f,i)=>tone(f,ac.currentTime+i*g,d,v,ty));
 const SFX={jump:()=>tone(300,ac.currentTime,.18,.11,'triangle',620),date:()=>seq([880,1320],.06,.11,.07),hit:()=>{const t=ac.currentTime;tone(520,t,.2,.09,'sawtooth',760);tone(260,t+.2,.32,.1,'sawtooth',170)},carrot:()=>seq([440,554,698,880],.07,.15,.1),boom:()=>{tone(90,ac.currentTime,.7,.4,'sine',30);tone(60,ac.currentTime,.5,.25,'square',28)},bonk:()=>tone(170,ac.currentTime,.16,.16,'square',55),drum:()=>tone(140,ac.currentTime,.3,.3,'sine',50),shoe:()=>tone(900,ac.currentTime,.25,.09,'triangle',300),warn:()=>seq([220,207,220,207],.16,.15,.09,'square'),slide:()=>tone(420,ac.currentTime,.22,.07,'sawtooth',120),horn:()=>{for(const q of[0,.24])for(const f of[392,494])tone(f,ac.currentTime+q,.2,.08,'square')},bray:()=>{const t=ac.currentTime;for(let i=0;i<3;i++){tone(620,t+i*.24,.12,.09,'sawtooth',820);tone(250,t+i*.24+.12,.12,.1,'sawtooth',180)}},win:()=>seq([294,370,440,587,740,880],.11,.3,.11)};
@@ -84,10 +86,10 @@ const me=(l,pr,chance,o)=>{if(solo()){if(['ay','win','go'].includes(l)&&Math.ran
 const BR=[1.08,1,.93,1.04,1.12,.84,1,1.06,.9,1.1,.8,.95,1.13,1.15],foe=(l,pr,chance)=>talk('boss_'+l,pr,chance,{rate:BR[LV[lvl].id]});
 const hush=()=>{if(talkN)try{talkN.s.stop()}catch(e){}talkN=null;talkT=0};
 const SC=[293.7,311.1,370,392,440,466.2,523.3,587.3],TUNES={domyat:[2,-1,4,4,3,2,4,-1,5,4,3,2,3,-1,2,-1,7,-1,5,4,5,3,2,-1,4,3,2,1,2,-1,0,-1],alley:[0,-1,2,1,2,3,4,-1,3,2,1,2,0,-1,0,-1,4,-1,5,4,3,4,2,-1,3,2,1,2,0,-1,0,-1],market:[4,4,3,4,5,-1,4,3,2,2,1,2,3,-1,2,-1,4,4,3,4,7,-1,6,5,4,3,2,1,0,-1,0,-1],desert:[0,-1,-1,1,2,-1,1,-1,0,-1,-1,-1,4,-1,3,-1,2,-1,-1,3,4,-1,5,-1,4,3,2,1,0,-1,-1,-1],ring:[0,0,4,4,3,2,3,-1,0,0,4,4,5,4,3,-1,7,7,5,5,4,3,4,-1,3,2,1,2,0,-1,0,-1],down:[4,-1,2,3,4,-1,7,-1,6,5,4,5,4,-1,-1,-1,3,-1,1,2,3,-1,5,-1,4,3,2,1,0,-1,4,-1],museum:[0,0,-1,1,2,-1,1,-1,0,0,-1,1,4,-1,3,-1,5,5,-1,4,2,-1,1,-1,0,-1,1,2,0,-1,-1,-1],pyramids:[4,-1,4,5,7,-1,5,-1,4,-1,3,2,3,-1,-1,-1,2,-1,2,3,5,-1,3,-1,2,-1,1,2,0,-1,0,-1],palace:[7,-1,6,5,4,-1,5,4,3,-1,2,3,4,-1,-1,-1,5,-1,4,3,2,-1,3,2,1,-1,2,1,0,-1,0,-1]};
-const beeps=()=>{if(!ac||S.mute||S.nomus||mode!=='play'){nextN=0;return}const t=ac.currentTime,q=boss?.125:turbo>0?.13:.17,tu=TUNES[theme];if(nextN<t)nextN=t+.05;while(nextN<t+.15){const n=tu[step%32];if(n>=0){tone(SC[n],nextN,.3,.045);if(boss)tone(SC[n]/2,nextN,.15,.03,'sawtooth')}if(step%4===0)tone(95,nextN,.16,.13,'sine',55);if(ev&&ev.k==='zaffa'){if([0,3,6].includes(step%8))tone(120,nextN,.18,.2,'sine',60);if([2,4,7].includes(step%8))tone(420,nextN,.05,.08,'square',300)}if(step%8===3||step%8===6)tone(230,nextN,.05,.04,'square',180);step++;nextN+=q}};
+const beeps=()=>{if(!ac||S.nomus||mode!=='play'){nextN=0;return}noteOn=true;const t=ac.currentTime,q=boss?.125:turbo>0?.13:.17,tu=TUNES[theme];if(nextN<t)nextN=t+.05;while(nextN<t+.15){const n=tu[step%32];if(n>=0){tone(SC[n],nextN,.3,.045);if(boss)tone(SC[n]/2,nextN,.15,.03,'sawtooth')}if(step%4===0)tone(95,nextN,.16,.13,'sine',55);if(ev&&ev.k==='zaffa'){if([0,3,6].includes(step%8))tone(120,nextN,.18,.2,'sine',60);if([2,4,7].includes(step%8))tone(420,nextN,.05,.08,'square',300)}if(step%8===3||step%8===6)tone(230,nextN,.05,.04,'square',180);step++;nextN+=q}noteOn=false};
 const WTUNE={karnak:'haram',nile:'bahr',portsaid:'bahr',qanater:'hara',burullus:'bahr',alley:'hara',market:'hara',domyat:'bahr',desert:'haram',museum:'haram',pyramids:'haram',palace:'qasr',ring:'shaabi',down:'shaabi'};
 const music=()=>{if(!ac||!bus)return;const t=ac.currentTime,play=mode==='play',menu=['home','map','intro','book'].includes(mode),want='m_'+(menu?'hara':(boss&&!boss.dead||play&&ev&&ev.k==='zaffa')?'mizmar':WTUNE[theme]);
- const on=!S.mute&&!S.nomus;if(on&&LD[want]&&LD[want].bad)return beeps();
+ const on=!S.nomus;if(on&&LD[want]&&LD[want].bad)return beeps();
  if(on&&(!tune||tune.n!==want)){need(want);if(BUF[want]){if(tune){const o=tune;o.g.gain.setTargetAtTime(0,t,.18);o.s.stop(t+1.2)}const{b,m}=BUF[want],s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=m.a;s.loopEnd=m.a+m.l;v.gain.value=0;v.gain.setTargetAtTime(1,t,.12);s.connect(v).connect(bus.mus);s.start(0,m.a);tune={n:want,s,g:v};for(const k in BUF)if(k[0]==='m'&&k!==want&&k!=='m_mizmar'){delete BUF[k];delete LD[k]}}}
  const vol=!on?0:(play?.5:menu?.34:.16)*(t<talkT?.5:1);bus.mus.gain.setTargetAtTime(vol,t,t<talkT?.06:.25);if(tune)tune.s.playbackRate.setTargetAtTime(play&&turbo>0?1.12:play&&boss&&boss.hp===1?1.07:1,t,.2);
  for(const k of['rain','sand']){const live=play&&!S.mute&&ev&&ev.k===k;if(live&&!amb[k])amb[k]=clip(k,{v:0});if(amb[k]){amb[k].v.gain.setTargetAtTime(live?evQ()*.9:0,t,.15);if(!live&&!(ev&&ev.k===k)){amb[k].s.stop(t+.8);amb[k]=null}}}};
@@ -196,17 +198,17 @@ const home=()=>{mode='home';if(theme!=='desert')world('desert');shake=pxo=duck=f
 const pause=()=>{if(mode==='play'){mode='pause';hush();show('pause');$('res').focus()}},resume=()=>{mode='play';wake();show('')};
 const ramBtn=()=>{$('rm').textContent='رمضان: '+(ramOn()?'شغال':'مقفول');$('fn').textContent=ramOn()?'رمضان كريم! فوانيسك: '+ar(S.fan||0):'';$('fn').hidden=!ramOn()};ramBtn();
 $('rm').onclick=()=>{S.ram=ramOn()?-1:1;save();Art.setRam(ramOn());mapDone=false;size();ramBtn()};
-const mute=()=>$('snd').textContent='الصوت: '+(S.mute?'مقفول':S.nomus?'من غير موسيقى':'شغال');mute();
+const mute=()=>{for(const[ids,n,off]of[[['snd','snd2'],'الصوت',S.mute],[['mus','mus2'],'الموسيقى',S.nomus]])for(const id of ids){const b=$(id);b.textContent=n+': '+(off?'مقفول':'شغال')+(n==='الصوت'?'':'ة');b.setAttribute('aria-pressed',!off)}};mute();
 $('go').onclick=()=>{wake();map()};$('ing').onclick=()=>begin(lvl,false);$('end').onclick=()=>begin(0,true);$('again').onclick=()=>begin(endless?0:lvl,endless);$('cont').onclick=()=>cp&&resumeRun();$('next').onclick=()=>intro(lvl+1);
 $('hm').onclick=$('inc').onclick=map;$('quit').onclick=$('cl').onclick=$('mc').onclick=home;$('bk').onclick=book;$('pz').onclick=pause;$('res').onclick=resume;
-$('snd').onclick=()=>{if(S.mute){S.mute=false;S.nomus=0}else if(S.nomus){S.mute=true;hush()}else S.nomus=1;save();mute();wake()};
+$('snd').onclick=$('snd2').onclick=()=>{S.mute=!S.mute;if(S.mute)hush();save();mute();wake();fx('date')};$('mus').onclick=$('mus2').onclick=()=>{S.nomus=S.nomus?0:1;save();mute();wake()};
 /* tap jumps at once; a quick pull down turns that same touch into a slide */
 let tp=null;cv.addEventListener('pointerdown',e=>{e.preventDefault();tp={y:e.clientY,t:performance.now(),g:gr,p:y};jump()});
 addEventListener('pointermove',e=>{if(!tp||!feat(3))return;if(e.clientY-tp.y>26&&performance.now()-tp.t<260){const a=tp;tp=null;if(a.g&&mode==='play'){y=a.p;vy=0;gr=true;jumps=0}crouch(.7)}});addEventListener('pointerup',()=>tp=null);
 $('dck').addEventListener('pointerdown',e=>{e.preventDefault();duckHold=true;crouch(.45)});for(const k of['pointerup','pointercancel','pointerleave'])$('dck').addEventListener(k,()=>duckHold=false);$('trk').addEventListener('pointerdown',e=>{e.preventDefault();trick()});
 addEventListener('keyup',e=>{if(e.code==='ArrowDown')duckHold=false});
 addEventListener('keydown',e=>{if(e.repeat)return;if((e.code==='Space'||e.code==='ArrowUp')&&mode==='play'){e.preventDefault();jump()}if(e.code==='ArrowDown'&&mode==='play'){e.preventDefault();duckHold=true;crouch(.45)}if((e.code==='KeyX'||e.code==='ShiftLeft'||e.code==='ShiftRight'))trick();if(e.code==='Escape')mode==='pause'?resume():pause()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(ac)ac.suspend().catch(()=>{})}else if(ac&&!S.mute)ac.resume().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(ac)ac.suspend().catch(()=>{})}else if(ac&&!(S.mute&&S.nomus))ac.resume().catch(()=>{})});
 
 /* play */
 const put=(k,X)=>{const d=KIND[k],o={k,x:X,w:d.w,top:d.t,bot:d.b||0,st:d.st,pad:d.pad,auto:d.auto,base:0,v:d.v||0,hop:d.hop,a:0,fy:0,s:rnd(0,6),c:pick(['#e0523f','#2f9e8f','#f0a830'])};obs.push(o);return o};
