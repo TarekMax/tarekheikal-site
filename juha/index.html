@@ -16,12 +16,11 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .lv.sp{outline:3px solid #ffcf4a;outline-offset:-3px}.lv.sp::after{content:'مغامرة خاصة';position:absolute;top:8px;inset-inline-end:8px;background:#ffcf4a;color:#3a1c2a;font:16px Lalezar,sans-serif;padding:2px 10px;border-radius:10px}
-</style><meta name="description" content="لعبة جحا والحمار في شوارع مصر: ١٤ مغامرة من غير أي دفع. العبها من المتصفح على الموبايل أو الكمبيوتر.">
-<link rel="canonical" href="https://tarekheikal.com/juha/">
-<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:url" content="https://tarekheikal.com/juha/">
+</style><meta name="description" content="لعبة جحا والحمار في شوارع مصر: ١٤ مغامرة ومن غير أي دفع. العبها من المتصفح على الموبايل أو الكمبيوتر.">
+<link rel="canonical" href="https://tarekheikal.com/juha/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:url" content="https://tarekheikal.com/juha/">
 <meta property="og:title" content="جحا نزل مصر"><meta property="og:description" content="١٤ مغامرة مع جحا والحمار في مصر. العبها ببلاش من المتصفح.">
-<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d1033">
+<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg?v=0.9.16"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png?v=0.9.16"><link rel="apple-touch-icon" href="icon-192.png?v=0.9.16"><link rel="manifest" href="manifest.webmanifest?v=0.9.16"><meta name="theme-color" content="#141a45">
 </head><body>
 <style>
 #stage{position:fixed;inset:0}
@@ -72,6 +71,21 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 .yt{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:16px;background:#5a2a16;color:#fff4dc;text-decoration:none;text-align:start;line-height:1.35;font-size:15px}.yt img{width:54px;height:54px;border-radius:50%;border:2px solid #ffcf6b}.yt b{display:block;font:400 22px/1.2 Lalezar,sans-serif;color:#ffe08a}
 #sign{position:absolute;inset:auto 0 12px;text-align:center;font-size:15px;direction:ltr;pointer-events:none}
 #sign b{color:var(--gold)}
+
+/* identity: parchment panels framed in wood and gold, red title plates, green for the one thing to press */
+#home{padding-top:max(14px,env(safe-area-inset-top),2.500vh);gap:0}
+#home h1{line-height:0;text-shadow:none}#home h1 img{width:auto;height:auto;max-width:min(90vw,430px);max-height:44vh}
+#home #fn{margin-top:8px}
+#home .row{position:absolute;inset:auto 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,124px));justify-content:center;gap:12px 10px;padding:18px 14px calc(40px + env(safe-area-inset-bottom));background:repeating-linear-gradient(#0000 0 30px,#4a240f77 30px 33px),linear-gradient(#b06c34,#74401c);border-top:5px solid #ffc93c;box-shadow:0 -5px 0 #21173a;pointer-events:auto}
+#home .row button{min-width:0;flex:none;font-size:17px;line-height:1.2;padding:10px 4px;background:linear-gradient(#fbe7b8,#e2bd78);color:#5a1a14;border:3px solid #b8802c;border-radius:14px;box-shadow:0 4px 0 #4a240f,0 0 0 3px #21173a}
+#home #go{grid-column:1/-1;font-size:31px;padding:12px 8px 10px;background:linear-gradient(#4fb840,#1c7d30);color:#fff;border:4px solid #ffd257;border-radius:20px;text-shadow:0 3px 0 #0d4a1c;box-shadow:0 5px 0 #0d4a1c,0 0 0 4px #21173a}
+.card{background:linear-gradient(#fff3d2,#f2d9a2);border:5px solid #b8802c;box-shadow:0 0 0 4px #21173a;padding-top:18px}
+.card h2{background:linear-gradient(#b3202c,#7a1020);color:#ffe9b8;border:3px solid #ffc93c;border-radius:16px;padding:9px 22px 5px;font-size:28px}
+#ing,#next,#cont,#res{background:linear-gradient(#4fb840,#1c7d30);color:#fff;text-shadow:0 2px 0 #0d4a1c;box-shadow:0 5px 0 #0d4a1c}
+@media(max-height:700px){#home h1 img{max-height:35vh}}
+@media(max-height:520px){#home{align-items:flex-start!important}#home h1{margin-inline-start:4vw}#home h1 img{max-height:54vh;max-width:36vw}#home .row{grid-template-columns:repeat(3,minmax(0,124px)) minmax(0,220px);padding:10px 14px 36px}#home #go{grid-column:4;grid-row:1;font-size:22px;padding:8px}}
+#mp{display:block;width:100%;aspect-ratio:360/340;cursor:pointer}
+#home #bk,#home #snd,#home #rm{padding-top:44px;background:url(menu.webp) 50% 5px/auto 38px no-repeat,linear-gradient(#fbe7b8,#e2bd78)}#home #snd{background-image:url(menu2.webp),linear-gradient(#fbe7b8,#e2bd78)}#home #rm{background-image:url(menu3.webp),linear-gradient(#fbe7b8,#e2bd78)}
 </style>
 <div id="stage"><canvas id="c" aria-label="لعبة جحا نزل مصر، جحا والحصان"></canvas>
 <div id="hud" hidden>
@@ -81,16 +95,15 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 </div>
 <button id="trk" hidden></button><button id="dck" hidden>وطّي</button>
 <div id="home" class="screen">
- <h1 id="ttl">جحا نزل مصر</h1>
- <p>المس الشاشة ينط الحمار، والمسها تاني في الهوا ينط أعلى. نط فوق الأشرار، واغلب الزعيم في آخر كل مغامرة.</p>
- <p id="fn" hidden></p><div class="row"><button id="go">المغامرات</button><button id="bk" class="alt">النوادر</button><button id="snd" class="alt">الصوت: شغال</button><button id="rm" class="alt">رمضان</button></div>
+ <h1 id="ttl"><img src="title.webp" width="860" height="611" alt="جحا نزل مصر"></h1>
+ <p id="fn" hidden></p><div class="row"><button id="go">ابدأ المغامرة</button><button id="bk" class="alt">النوادر</button><button id="snd" class="alt">الصوت: شغال</button><button id="rm" class="alt">رمضان</button></div>
 </div>
-<div id="map" class="screen" hidden><div class="card"><h2>مغامرات جحا</h2><div id="who"></div><p id="wt"></p><div id="mnt"><button id="md" aria-pressed="true"><canvas></canvas>الحمار</button><button id="mh"><canvas></canvas>الحصان</button></div><p id="mt"></p><div class="dif"></div><div id="lv"></div><button id="end">المشوار المفتوح</button><p id="eb"></p><button id="mc" class="alt">رجوع</button></div></div>
+<div id="map" class="screen" hidden><div class="card"><h2>مغامرات جحا</h2><canvas id="mp" role="img" aria-label="خريطة مصر بأماكن المغامرات"></canvas><div id="who"></div><p id="wt"></p><div id="mnt"><button id="md" aria-pressed="true"><canvas></canvas>الحمار</button><button id="mh"><canvas></canvas>الحصان</button></div><p id="mt"></p><div class="dif"></div><div id="lv"></div><button id="end">المشوار المفتوح</button><p id="eb"></p><button id="mc" class="alt">رجوع</button></div></div>
 <div id="intro" class="screen" hidden><div class="card"><h2 id="int"></h2><canvas id="ic"></canvas><img id="il" src="lens.jpg" alt="لوجو مجموعة عدسة دمياط" hidden style="width:104px;height:104px;border-radius:16px;border:3px solid #ffcf4a;background:#fff"><p id="inx"></p><p id="inn"></p><p id="inb"></p><div class="dif"></div><div class="row"><button id="ing">يلا بينا</button><button id="inc" class="alt">رجوع</button></div></div></div>
 <div id="pause" class="screen" hidden><div class="card"><h2>الحمار واقف يستريح</h2><div class="row"><button id="res">كمّل</button><button id="quit" class="alt">الرئيسية</button></div></div></div>
 <div id="over" class="screen" hidden><div class="card"><h2 id="ot"></h2><div id="ost"></div><div class="big" id="om"></div><p id="ob"></p><figure id="of" hidden style="margin:0;width:100%"><img id="ofi" alt="من تصوير طارق هيكل في البرلس" style="display:block;width:100%;border-radius:10px;border:5px solid #2a1a14;box-sizing:border-box"><figcaption style="font-weight:700;color:#a53214;padding-top:6px">من بحيرة البرلس. تصوير: طارق هيكل</figcaption></figure><div class="tale" id="os"></div><div id="oy" style="width:100%"><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>شوف حكايات جحا على يوتيوب</span></a></div><div class="row"><button id="cont" hidden></button><button id="next">المغامرة الجاية</button><button id="again">مرة كمان</button><button id="hm" class="alt">الخريطة</button></div></div></div>
 <div id="book" class="screen" hidden><div class="card"><h2>نوادر جحا</h2><p id="bp"></p><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>حكايات جحا والأمثال بالصوت والصورة</span></a><div id="list"></div><button id="cl">رجوع</button></div></div>
 <div id="sign">tarekheikal<b>.com</b></div></div>
 <script>if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}</script>
-<script src="art.js?v=0.9.15"></script>
-<script src="game.js?v=0.9.15b"></script></body></html>
+<script src="art.js?v=0.9.16"></script>
+<script src="game.js?v=0.9.16"></script></body></html>
