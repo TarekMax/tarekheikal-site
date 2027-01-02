@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>جحا نزل مصر</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--navy:#141a45;--gold:#ffc93c;--cream:#fff4dc;--red:#d8402f;--green:#1f8a5b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--navy);color:var(--cream);color-scheme:dark;font:500 17px/1.6 'Baloo Bhaijaan 2',Tahoma,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+h1,h2{font-family:Lalezar,'Baloo Bhaijaan 2',sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:400 22px/1 Lalezar,sans-serif;min-height:52px;padding:10px 26px;border:0;border-radius:16px;background:var(--gold);color:#3a2400;box-shadow:0 5px 0 #b97f10;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #b97f10}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lv.sp{outline:3px solid #ffcf4a;outline-offset:-3px}.lv.sp::after{content:'مغامرة خاصة';position:absolute;top:8px;inset-inline-end:8px;background:#ffcf4a;color:#3a1c2a;font:16px Lalezar,sans-serif;padding:2px 10px;border-radius:10px}
+</style><meta name="description" content="لعبة جحا والحمار في شوارع مصر: ١٤ مغامرة من غير أي دفع. العبها من المتصفح على الموبايل أو الكمبيوتر.">
+<link rel="canonical" href="https://tarekheikal.com/juha/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:url" content="https://tarekheikal.com/juha/">
+<meta property="og:title" content="جحا نزل مصر"><meta property="og:description" content="١٤ مغامرة مع جحا والحمار في مصر. العبها ببلاش من المتصفح.">
+<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d1033">
+</head><body>
+<style>
+#stage{position:fixed;inset:0}
+#c,.lv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#c{touch-action:none}
+#hud{position:absolute;inset:calc(12px + env(safe-area-inset-top)) 14px auto;display:flex;align-items:center;gap:10px;pointer-events:none;font:400 24px/1 Lalezar,sans-serif;text-shadow:0 2px 0 #0008}
+#hud span{display:flex;align-items:center;gap:6px}
+#hud svg{width:22px;height:22px}
+#hud i{flex:1}
+#hud button{pointer-events:auto;width:44px;height:44px;min-height:44px;padding:10px;border-radius:12px}
+#hud button svg{display:block;width:24px;height:24px}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px;gap:14px}
+#home{justify-content:flex-start;padding-top:max(32px,8vh);pointer-events:none}
+#home button{pointer-events:auto}
+#home h1{font-size:clamp(48px,15vw,76px);text-shadow:0 5px 0 #7a2b12}
+#home p{margin:0;max-width:20em;font-weight:700;text-shadow:0 1px 3px #0b0d33,0 0 10px #0b0d33,0 0 18px #0b0d33}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+#over,#book,#pause,#map,#intro{background:#0d1033d9;justify-content:flex-start;overflow:auto}
+.card{flex:none;width:min(100%,440px);margin:auto;background:var(--cream);color:#33210f;border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.card h2{font-size:34px;color:#a53214}
+.card p{margin:0}
+.big{font:400 50px/1 Lalezar,sans-serif;color:#1c6b47}
+.tale{background:#f4dfb2;border-radius:16px;padding:14px;width:100%}
+.tale b{display:block;font:400 23px/1.2 Lalezar,sans-serif;margin-bottom:4px;color:#33210f}
+.tale em{display:block;font-style:normal;font-weight:700;color:#a53214;margin-top:6px}
+.bar{width:100%;height:14px;border-radius:9px;background:#e2c68c;overflow:hidden}
+.bar div{height:100%;background:var(--green)}
+#list{display:flex;flex-direction:column;gap:10px;width:100%;text-align:start}
+#list .lock{opacity:.65}
+#ost{display:flex;gap:8px}#ost svg{width:54px;height:54px}
+#lv{display:flex;flex-direction:column;gap:12px;width:100%}
+.lv{position:relative;display:block;width:100%;height:112px;padding:0;overflow:hidden;border-radius:18px;text-align:start;color:#fff;box-shadow:0 5px 0 #8a5a2a}
+.lv canvas{inset:0;width:100%;height:100%;object-fit:cover}
+.lv span{position:absolute;inset:auto 0 0;padding:26px 14px 8px;background:linear-gradient(#21173a00,#21173ae6)}
+.lv b{display:block;font-size:27px;font-weight:400}.lv small{font:500 15px/1.3 'Baloo Bhaijaan 2',sans-serif}
+.lv i{position:absolute;inset-block-end:12px;inset-inline-end:12px;display:flex;gap:3px}.lv i svg{width:24px;height:24px}
+.lv.no{animation:sk .35s}@keyframes sk{25%{transform:translateX(7px)}50%{transform:translateX(-7px)}75%{transform:translateX(4px)}}.lv.lk canvas{filter:grayscale(1) brightness(.55)}.lv.lk i{display:none}
+#ic{position:static;width:100%;height:auto;aspect-ratio:320/170;border-radius:16px}
+#inb{font-weight:700;color:#a53214}
+#home h1{pointer-events:auto}#who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}#who button{padding:4px 2px 8px;border-radius:14px;background:#f4dfb2;color:#33210f;box-shadow:inset 0 0 0 2px #d8b880;min-height:0;overflow:hidden}#who button[aria-pressed=true]{background:#ffe08a;box-shadow:inset 0 0 0 4px #a53214}#who canvas{display:block;width:100%;aspect-ratio:1}#who span{display:block;font-size:16px;line-height:1.2}#who button:disabled canvas{filter:brightness(0) opacity(.35)}#who button:disabled span{font-size:13px}#wt{font-size:15px}#home .row{max-width:340px;gap:12px}#home .row button{flex:1 1 145px;padding-inline:8px}#mnt{display:flex;gap:12px;width:100%}#mnt button{flex:1;padding:6px 6px 10px;background:#f4dfb2;color:#33210f;box-shadow:inset 0 0 0 2px #d8b880}#mnt button[aria-pressed=true]{background:#ffe08a;box-shadow:inset 0 0 0 4px #a53214}#mnt canvas{display:block;width:100%;aspect-ratio:240/200}#mnt button:disabled canvas{filter:brightness(0) opacity(.35)}#mnt button:disabled{opacity:.7}#mt{font-size:15px}
+.dif{width:100%}.dif div{display:flex;gap:8px}.dif button{flex:1;padding:8px 4px;font-size:22px;background:#f4dfb2;color:#33210f;box-shadow:inset 0 0 0 2px #d8b880}.dif button[aria-pressed=true]{color:#fff;box-shadow:inset 0 0 0 3px #33210f55}.dif button:nth-child(1)[aria-pressed=true]{background:#1f8a5b}.dif button:nth-child(2)[aria-pressed=true]{background:#c8730c}.dif button:nth-child(3)[aria-pressed=true]{background:#b02a2a}.dif p{font-size:15px;margin-top:6px;min-height:2.8em}
+#end{width:100%}#eb{font-size:15px}
+#trk,#dck{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));width:84px;height:84px;min-height:0;padding:0;border-radius:50%;font-size:21px;touch-action:none;color:#fff4dc;box-shadow:0 4px 0 #0007}
+#trk{right:16px;background:radial-gradient(circle,#4a3a86 62%,transparent 63%),conic-gradient(#ffc93c var(--q,0%),#21173a 0)}
+#trk.on{color:#3a2400;background:radial-gradient(circle,#ffc93c 62%,transparent 63%),#fff4dc;animation:pl .6s infinite alternate}
+#dck{left:16px;background:#4a3a86e0;border:4px solid #21173a}
+@keyframes pl{to{transform:scale(1.09)}}
+#inn{background:#1f8a5b;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;width:100%}
+.yt{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:16px;background:#5a2a16;color:#fff4dc;text-decoration:none;text-align:start;line-height:1.35;font-size:15px}.yt img{width:54px;height:54px;border-radius:50%;border:2px solid #ffcf6b}.yt b{display:block;font:400 22px/1.2 Lalezar,sans-serif;color:#ffe08a}
+#sign{position:absolute;inset:auto 0 12px;text-align:center;font-size:15px;direction:ltr;pointer-events:none}
+#sign b{color:var(--gold)}
+</style>
+<div id="stage"><canvas id="c" aria-label="لعبة جحا نزل مصر، جحا والحصان"></canvas>
+<div id="hud" hidden>
+ <span id="hearts"></span><span><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="7" ry="10" fill="#8a3d16"/><ellipse cx="9.500" cy="10" rx="2" ry="5" fill="#d1793f"/><path d="M8 4q4-4 8 0z" fill="#ffc93c"/></svg><span id="dates">٠</span></span>
+ <i></i><span id="score">٠ م</span>
+ <button id="pz" class="alt" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+</div>
+<button id="trk" hidden></button><button id="dck" hidden>وطّي</button>
+<div id="home" class="screen">
+ <h1 id="ttl">جحا نزل مصر</h1>
+ <p>المس الشاشة ينط الحمار، والمسها تاني في الهوا ينط أعلى. نط فوق الأشرار، واغلب الزعيم في آخر كل مغامرة.</p>
+ <p id="fn" hidden></p><div class="row"><button id="go">المغامرات</button><button id="bk" class="alt">النوادر</button><button id="snd" class="alt">الصوت: شغال</button><button id="rm" class="alt">رمضان</button></div>
+</div>
+<div id="map" class="screen" hidden><div class="card"><h2>مغامرات جحا</h2><div id="who"></div><p id="wt"></p><div id="mnt"><button id="md" aria-pressed="true"><canvas></canvas>الحمار</button><button id="mh"><canvas></canvas>الحصان</button></div><p id="mt"></p><div class="dif"></div><div id="lv"></div><button id="end">المشوار المفتوح</button><p id="eb"></p><button id="mc" class="alt">رجوع</button></div></div>
+<div id="intro" class="screen" hidden><div class="card"><h2 id="int"></h2><canvas id="ic"></canvas><img id="il" src="lens.jpg" alt="لوجو مجموعة عدسة دمياط" hidden style="width:104px;height:104px;border-radius:16px;border:3px solid #ffcf4a;background:#fff"><p id="inx"></p><p id="inn"></p><p id="inb"></p><div class="dif"></div><div class="row"><button id="ing">يلا بينا</button><button id="inc" class="alt">رجوع</button></div></div></div>
+<div id="pause" class="screen" hidden><div class="card"><h2>الحمار واقف يستريح</h2><div class="row"><button id="res">كمّل</button><button id="quit" class="alt">الرئيسية</button></div></div></div>
+<div id="over" class="screen" hidden><div class="card"><h2 id="ot"></h2><div id="ost"></div><div class="big" id="om"></div><p id="ob"></p><figure id="of" hidden style="margin:0;width:100%"><img id="ofi" alt="من تصوير طارق هيكل في البرلس" style="display:block;width:100%;border-radius:10px;border:5px solid #2a1a14;box-sizing:border-box"><figcaption style="font-weight:700;color:#a53214;padding-top:6px">من بحيرة البرلس. تصوير: طارق هيكل</figcaption></figure><div class="tale" id="os"></div><div id="oy" style="width:100%"><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>شوف حكايات جحا على يوتيوب</span></a></div><div class="row"><button id="cont" hidden></button><button id="next">المغامرة الجاية</button><button id="again">مرة كمان</button><button id="hm" class="alt">الخريطة</button></div></div></div>
+<div id="book" class="screen" hidden><div class="card"><h2>نوادر جحا</h2><p id="bp"></p><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>حكايات جحا والأمثال بالصوت والصورة</span></a><div id="list"></div><button id="cl">رجوع</button></div></div>
+<div id="sign">tarekheikal<b>.com</b></div></div>
+<script>if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}</script>
+<script src="art.js?v=0.9.15"></script>
+<script src="game.js?v=0.9.15"></script></body></html>
