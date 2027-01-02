@@ -19,8 +19,8 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 </style><meta name="description" content="لعبة جحا والحمار في شوارع مصر: ١٤ مغامرة ومن غير أي دفع. العبها من المتصفح على الموبايل أو الكمبيوتر.">
 <link rel="canonical" href="https://tarekheikal.com/juha/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:url" content="https://tarekheikal.com/juha/">
 <meta property="og:title" content="جحا نزل مصر"><meta property="og:description" content="١٤ مغامرة مع جحا والحمار في مصر. العبها ببلاش من المتصفح.">
-<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg?v=0.9.16"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon-192.png?v=0.9.16"><link rel="apple-touch-icon" href="icon-192.png?v=0.9.16"><link rel="manifest" href="manifest.webmanifest?v=0.9.16"><meta name="theme-color" content="#141a45">
+<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg?v=0.9.17"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png?v=0.9.17"><link rel="apple-touch-icon" href="icon-192.png?v=0.9.17"><link rel="manifest" href="manifest.webmanifest?v=0.9.17"><meta name="theme-color" content="#141a45">
 </head><body>
 <style>
 #stage{position:fixed;inset:0}
@@ -63,9 +63,9 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 .dif{width:100%}.dif div{display:flex;gap:8px}.dif button{flex:1;padding:8px 4px;font-size:22px;background:#f4dfb2;color:#33210f;box-shadow:inset 0 0 0 2px #d8b880}.dif button[aria-pressed=true]{color:#fff;box-shadow:inset 0 0 0 3px #33210f55}.dif button:nth-child(1)[aria-pressed=true]{background:#1f8a5b}.dif button:nth-child(2)[aria-pressed=true]{background:#c8730c}.dif button:nth-child(3)[aria-pressed=true]{background:#b02a2a}.dif p{font-size:15px;margin-top:6px;min-height:2.8em}
 #end{width:100%}#eb{font-size:15px}
 #trk,#dck{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));width:84px;height:84px;min-height:0;padding:0;border-radius:50%;font-size:21px;touch-action:none;color:#fff4dc;box-shadow:0 4px 0 #0007}
-#trk{right:16px;background:radial-gradient(circle,#4a3a86 62%,transparent 63%),conic-gradient(#ffc93c var(--q,0%),#21173a 0)}
+#trk{right:calc(16px + env(safe-area-inset-right));background:radial-gradient(circle,#4a3a86 62%,transparent 63%),conic-gradient(#ffc93c var(--q,0%),#21173a 0)}
 #trk.on{color:#3a2400;background:radial-gradient(circle,#ffc93c 62%,transparent 63%),#fff4dc;animation:pl .6s infinite alternate}
-#dck{left:16px;background:#4a3a86e0;border:4px solid #21173a}
+#dck{left:calc(16px + env(safe-area-inset-left));background:#4a3a86e0;border:4px solid #21173a}
 @keyframes pl{to{transform:scale(1.09)}}
 #inn{background:#1f8a5b;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;width:100%}
 .yt{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:16px;background:#5a2a16;color:#fff4dc;text-decoration:none;text-align:start;line-height:1.35;font-size:15px}.yt img{width:54px;height:54px;border-radius:50%;border:2px solid #ffcf6b}.yt b{display:block;font:400 22px/1.2 Lalezar,sans-serif;color:#ffe08a}
@@ -86,6 +86,31 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 @media(max-height:520px){#home{align-items:flex-start!important}#home h1{margin-inline-start:4vw}#home h1 img{max-height:54vh;max-width:36vw}#home .row{grid-template-columns:repeat(3,minmax(0,124px)) minmax(0,220px);padding:10px 14px 36px}#home #go{grid-column:4;grid-row:1;font-size:22px;padding:8px}}
 #mp{display:block;width:100%;aspect-ratio:360/340;cursor:pointer}
 #home #bk,#home #snd,#home #rm{padding-top:44px;background:url(menu.webp) 50% 5px/auto 38px no-repeat,linear-gradient(#fbe7b8,#e2bd78)}#home #snd{background-image:url(menu2.webp),linear-gradient(#fbe7b8,#e2bd78)}#home #rm{background-image:url(menu3.webp),linear-gradient(#fbe7b8,#e2bd78)}
+#home #rot{display:block;grid-column:1/-1;margin:2px 0 0;font-size:15px;color:#ffe9b8;text-shadow:0 2px 0 #4a240f}
+#hud{left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right))}
+/* on its side: two columns, so a menu fits without scrolling */
+@media(min-aspect-ratio:12/10){#home #rot{display:none}
+.screen{padding:12px calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left))}
+#home{padding-inline:0}
+.card{width:min(100%,860px);padding:12px 18px;gap:8px 18px}
+.card h2{font-size:25px;padding:6px 22px 2px}
+#pause .card{width:auto;min-width:420px}
+#map .card,#intro .card,#over .card{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center}
+#map h2,#intro h2,#over h2,#lv,#end,#eb,#mc{grid-column:1/-1}
+#mp{grid-column:1;grid-row:2/8;align-self:start;width:auto;max-width:100%;height:min(76vh,400px)}
+#who,#wt,#mnt,#mt,#map .dif{grid-column:2}
+#mnt button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:0;padding:4px;font-size:20px}#mnt canvas{width:72px;height:60px}
+#who canvas{height:62px;aspect-ratio:auto;object-fit:contain}
+#wt,#mt,.dif p{font-size:14px!important;line-height:1.35}.dif p{min-height:0}
+#lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.lv b{font-size:22px}
+#ic{grid-column:1;grid-row:2/6;align-self:center}#il{grid-column:1;grid-row:2/6;align-self:end;justify-self:start;margin:8px;width:70px!important;height:70px!important;z-index:1}
+#inx,#inn,#inb{grid-column:2}#inx{font-size:16px;line-height:1.5}#inn{font-size:15px;line-height:1.4;padding:6px 10px}
+#intro .dif{grid-column:1;grid-row:6}#intro .row{grid-column:2;grid-row:6}
+#ost{grid-column:1;grid-row:2}#om{grid-column:1;grid-row:3}#ob{grid-column:1;grid-row:4}#over .row{grid-column:1;grid-row:5}
+#of{grid-column:2;grid-row:2/6}#os{grid-column:1/-1;grid-row:6}#oy{grid-column:1/-1;grid-row:7}
+#of[hidden]~#os{grid-column:2;grid-row:2/5}#of[hidden]~#oy{grid-column:2;grid-row:5}
+#over .tale{padding:8px 12px;font-size:15px;line-height:1.45}#over .row button{font-size:19px;padding-inline:14px}
+#list{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 <div id="stage"><canvas id="c" aria-label="لعبة جحا نزل مصر، جحا والحصان"></canvas>
 <div id="hud" hidden>
@@ -96,7 +121,7 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 <button id="trk" hidden></button><button id="dck" hidden>وطّي</button>
 <div id="home" class="screen">
  <h1 id="ttl"><img src="title.webp" width="860" height="611" alt="جحا نزل مصر"></h1>
- <p id="fn" hidden></p><div class="row"><button id="go">ابدأ المغامرة</button><button id="bk" class="alt">النوادر</button><button id="snd" class="alt">الصوت: شغال</button><button id="rm" class="alt">رمضان</button></div>
+ <p id="fn" hidden></p><div class="row"><button id="go">ابدأ المغامرة</button><button id="bk" class="alt">النوادر</button><button id="snd" class="alt">الصوت: شغال</button><button id="rm" class="alt">رمضان</button><p id="rot" hidden>لفّ موبايلك بالعرض، اللعب أحلى</p></div>
 </div>
 <div id="map" class="screen" hidden><div class="card"><h2>مغامرات جحا</h2><canvas id="mp" role="img" aria-label="خريطة مصر بأماكن المغامرات"></canvas><div id="who"></div><p id="wt"></p><div id="mnt"><button id="md" aria-pressed="true"><canvas></canvas>الحمار</button><button id="mh"><canvas></canvas>الحصان</button></div><p id="mt"></p><div class="dif"></div><div id="lv"></div><button id="end">المشوار المفتوح</button><p id="eb"></p><button id="mc" class="alt">رجوع</button></div></div>
 <div id="intro" class="screen" hidden><div class="card"><h2 id="int"></h2><canvas id="ic"></canvas><img id="il" src="lens.jpg" alt="لوجو مجموعة عدسة دمياط" hidden style="width:104px;height:104px;border-radius:16px;border:3px solid #ffcf4a;background:#fff"><p id="inx"></p><p id="inn"></p><p id="inb"></p><div class="dif"></div><div class="row"><button id="ing">يلا بينا</button><button id="inc" class="alt">رجوع</button></div></div></div>
@@ -105,5 +130,5 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 <div id="book" class="screen" hidden><div class="card"><h2>نوادر جحا</h2><p id="bp"></p><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>حكايات جحا والأمثال بالصوت والصورة</span></a><div id="list"></div><button id="cl">رجوع</button></div></div>
 <div id="sign">tarekheikal<b>.com</b></div></div>
 <script>if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}</script>
-<script src="art.js?v=0.9.16"></script>
-<script src="game.js?v=0.9.16"></script></body></html>
+<script src="art.js?v=0.9.17"></script>
+<script src="game.js?v=0.9.17"></script></body></html>
