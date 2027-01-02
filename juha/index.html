@@ -19,8 +19,8 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 </style><meta name="description" content="لعبة جحا والحمار في شوارع مصر: ١٤ مغامرة ومن غير أي دفع. العبها من المتصفح على الموبايل أو الكمبيوتر.">
 <link rel="canonical" href="https://tarekheikal.com/juha/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:url" content="https://tarekheikal.com/juha/">
 <meta property="og:title" content="جحا نزل مصر"><meta property="og:description" content="١٤ مغامرة مع جحا والحمار في مصر. العبها ببلاش من المتصفح.">
-<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg?v=1.0.1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon-192.png?v=1.0.1"><link rel="apple-touch-icon" href="icon-192.png?v=1.0.1"><link rel="manifest" href="manifest.webmanifest?v=1.0.1"><meta name="theme-color" content="#141a45">
+<meta property="og:image" content="https://tarekheikal.com/juha/og.jpg?v=1.0.2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png?v=1.0.2"><link rel="apple-touch-icon" href="icon-192.png?v=1.0.2"><link rel="manifest" href="manifest.webmanifest?v=1.0.2"><meta name="theme-color" content="#141a45">
 </head><body>
 <style>
 #stage{position:fixed;inset:0}
@@ -84,11 +84,11 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 .card h2{background:linear-gradient(#b3202c,#7a1020);color:#ffe9b8;border:3px solid #ffc93c;border-radius:16px;padding:9px 22px 5px;font-size:28px}
 #ing,#next,#cont,#res{background:linear-gradient(#4fb840,#1c7d30);color:#fff;text-shadow:0 2px 0 #0d4a1c;box-shadow:0 5px 0 #0d4a1c}
 @media(max-height:700px){#home h1 img{max-height:35vh}}
-@media(min-aspect-ratio:12/10){#home{align-items:flex-start!important}#home h1{margin-inline-start:4vw}#home h1 img{max-height:54vh;max-width:38vw}#home .row{grid-template-columns:repeat(4,minmax(0,116px)) minmax(0,220px);padding:10px 14px 36px}#home .sw,#home #rm{font-size:14px;white-space:nowrap;padding-inline:0}#home #go{grid-column:5;grid-row:1;font-size:22px;padding:8px}}
+@media(min-aspect-ratio:12/10){#home{align-items:flex-start!important}#home h1{margin-inline-start:4vw}#home h1 img{max-height:54vh;max-width:38vw}#home .row{grid-template-columns:repeat(4,minmax(0,116px)) minmax(0,220px);padding:10px 14px 36px}#home .row .sw,#home .row #rm{font-size:13.500px;white-space:nowrap;padding-inline:0}#home #go{grid-column:5;grid-row:1;font-size:22px;padding:8px}}
 #mp{display:block;width:100%;aspect-ratio:360/340;cursor:pointer}
 #home #bk,#home #snd,#home #mus,#home #rm{padding-top:44px;background:url(menu.webp) 50% 5px/auto 38px no-repeat,linear-gradient(#fbe7b8,#e2bd78)}#home #snd{background-image:url(menu2.webp),linear-gradient(#fbe7b8,#e2bd78)}#home #mus{background-image:url(menu4.webp),linear-gradient(#fbe7b8,#e2bd78)}#home #rm{background-image:url(menu3.webp),linear-gradient(#fbe7b8,#e2bd78)}
 /* sound and music switches: off = faded with a red stroke over the icon */
-.sw{position:relative}#home .sw{font-size:15px;padding-inline:0}#pause .row:has(.sw){width:100%;flex-wrap:nowrap}#pause .sw{flex:1 1 0;min-width:0;white-space:nowrap;padding:54px 4px 10px;font-size:18px;background:url(menu2.webp) 50% 6px/auto 46px no-repeat,linear-gradient(#fbe7b8,#e2bd78);color:#5a1a14;border:3px solid #b8802c;box-shadow:0 4px 0 #4a240f}#pause #mus2{background-image:url(menu4.webp),linear-gradient(#fbe7b8,#e2bd78)}
+.sw{position:relative}#home .sw{font-size:14px;padding-inline:0}#pause .row:has(.sw){width:100%;flex-wrap:nowrap}#pause .sw{flex:1 1 0;min-width:0;white-space:nowrap;padding:54px 4px 10px;font-size:18px;background:url(menu2.webp) 50% 6px/auto 46px no-repeat,linear-gradient(#fbe7b8,#e2bd78);color:#5a1a14;border:3px solid #b8802c;box-shadow:0 4px 0 #4a240f}#pause #mus2{background-image:url(menu4.webp),linear-gradient(#fbe7b8,#e2bd78)}
 .sw[aria-pressed=false]{filter:saturate(.45) brightness(.88)}.sw[aria-pressed=false]::after{content:"";position:absolute;left:50%;top:22px;width:46px;height:6px;margin-left:-23px;border-radius:4px;background:#d8202c;box-shadow:0 0 0 2px #fff4dc;transform:rotate(-40deg)}#pause .sw::after{top:28px!important}
 #home #rot{display:block;grid-column:1/-1;margin:2px 0 0;font-size:15px;color:#ffe9b8;text-shadow:0 2px 0 #4a240f}
 #hud{left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right))}
@@ -134,5 +134,5 @@ button.alt{background:#4a3a86;color:var(--cream);box-shadow:0 5px 0 #2b2060}
 <div id="book" class="screen" hidden><div class="card"><h2>نوادر جحا</h2><p id="bp"></p><a class="yt" href="https://www.youtube.com/@kanozaman" target="_blank" rel="noopener"><img src="logo.jpg" alt=""><span><b>قناة كانوا زمان</b>حكايات جحا والأمثال بالصوت والصورة</span></a><div id="list"></div><button id="cl">رجوع</button><a id="pv" href="https://tarekheikal.com/juha/privacy/" target="_blank" rel="noopener">سياسة الخصوصية</a></div></div>
 <div id="sign">tarekheikal<b>.com</b></div></div>
 <script>if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}</script>
-<script src="art.js?v=1.0.1"></script>
-<script src="game.js?v=1.0.1"></script></body></html>
+<script src="art.js?v=1.0.2"></script>
+<script src="game.js?v=1.0.2"></script></body></html>
