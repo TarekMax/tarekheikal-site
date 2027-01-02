@@ -185,6 +185,15 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:
 .pc h3{margin:12px 0 2px;font-size:20px}
 .pc p{color:#33405E;font-size:15px;margin:8px 0 14px}
 .pc .pcb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto}
+/* the game announcement under the hero */
+#juha{padding-bottom:20px}
+.gm{display:grid;grid-template-columns:1.15fr 1fr;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(14,26,51,.06)}
+.gm .gmc{display:block;overflow:hidden;min-height:100%}.gm .gmc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.gm .gmc:hover img{transform:scale(1.03)}
+.gm .gmb{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.gm .gmk{background:#B3202C;color:#fff;border-radius:999px;padding:3px 14px;font-weight:700;font-size:13.5px}
+.gm h2{margin:12px 0 4px;font-size:30px;line-height:1.3}.gm p{color:#33405E;margin:0 0 14px;font-size:16px}
+.gm .pcb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}.gm .gms{color:var(--mut);font-size:14px}
+@media(max-width:820px){.gm{grid-template-columns:1fr}.gm .gmb{padding:20px}.gm h2{font-size:25px}.gm .btn{flex:1 1 100%;justify-content:center}}
 .btn.sm{padding:10px 16px;font-size:14px;border-radius:12px}
 .btn.navy{background:var(--navy2);color:#fff}.btn.navy:hover{background:var(--navy3)}
 .btn.line{border:1.5px solid var(--navy2);color:var(--navy2)}
@@ -348,7 +357,20 @@ footer a{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}
  </div>
 </div></section>
 
-<section id="apps"><div class="wrap">
+<section id="juha"><div class="wrap">
+ <article class="gm rev">
+  <a class="gmc" href="/juha/" target="_blank" rel="noopener"><img src="/assets/juha-banner.webp" alt="جحا نزل مصر – Juha in Egypt" width="1200" height="630"></a>
+  <div class="gmb">
+   <span class="gmk" data-t="j_kick"></span>
+   <h2 data-t="j_h"></h2>
+   <p data-t="j_sub"></p>
+   <div class="kztags"><span data-t="j_t1"></span><span data-t="j_t2"></span><span data-t="j_t3"></span></div>
+   <div class="pcb"><a class="btn gold" href="/juha/" target="_blank" rel="noopener"><span data-t="j_btn"></span></a><span class="gms" data-t="j_soon"></span></div>
+  </div>
+ </article>
+</div></section>
+
+<section id="apps" style="padding-top:20px"><div class="wrap">
  <div class="head rev"><div class="bq"><img src="/assets/bondoq/point_here.webp" alt="" aria-hidden="true" loading="lazy" width="197" height="220"><p class="bqb"><b data-t="bq_n"></b><span data-t="bq_apps"></span></p></div><div class="kick" data-t="a_kick"></div><h2 data-t="a_h"></h2><p class="sub" data-t="a_sub"></p></div>
  <div class="apps" id="appList"></div>
 </div></section>
@@ -527,7 +549,7 @@ const QZ={
   ex:'<b>سرطان الخلايا الحرشفية.</b> ورم مركزي متكهّف مع ارتفاع الكالسيوم غير المعتمد على PTH ← إفراز PTHrP. أما سرطان الخلايا الصغيرة فيسبب SIADH وإفراز ACTH الهاجر، وليس ارتفاع الكالسيوم بسبب PTHrP.'}};
 const T={
 en:{bq_n:'Dr. Bondoq',bq_tap:'Dr. Bondoq – tap me',bq_hero:'Welcome! I’m Dr. Bondoq, your guide. Let me show you around Dr. Tarek’s apps and projects.',bq_apps:'These apps are ready to use now. Tap any app to open its page.',bq_soon:'I’m still examining these ones – they’re in testing and coming soon.',bq_ms:'Preparing for a licensing exam? Try the sample question and tap an answer.',bq_gal:'Time for art! Here are Dr. Tarek’s award-winning photographs.',bq_more:'Projects made with love: stories for children and wisdom from the old days.',bq_about:'Want to know who Dr. Tarek is? Read on.',bq_ct:'Need something? Message Dr. Tarek on WhatsApp – he’ll be happy to help.',
- brand:'Dr. Tarek Heikal',n_kz:'Kanoo Zaman',kz_kick:'Reels on TikTok & YouTube',kz_h:'Kanoo Zaman',kz_sub:'Egyptian folk proverbs and the stories behind them, wisdom from the Quran and Sunnah, and tales from al-Jahiz — short animated reels with an old-days flavour.',kz_t1:'Folk proverbs',kz_t2:'Islamic wisdom',kz_t3:'Funny tales',kz_t4:'For all ages',kz_fb:'Facebook',kz_yt:'YouTube',kz_tt:'TikTok',kz_soon:'coming soon',n_apps:'Apps',n_soon:'Coming soon',n_kids:'Kids channel',n_more:'Other projects',n_gal:'Photography',g_kick:'Photography',g_sub:'Alongside medicine and apps, I am a photographer well known in Damietta and across Egypt, with many exhibitions and art awards. See my work in my gallery.',g_t1:'Exhibitions',g_t2:'Art awards',g_t3:'Damietta · Egypt',g_btn:'Facebook page',g_go:'Open the gallery',n_about:'About',n_contact:'Contact',alt:'العربية',menu:'Menu',close:'Close menu',
+ brand:'Dr. Tarek Heikal',j_kick:'New game',j_h:'Juha in Egypt · جحا نزل مصر',j_sub:'Ride with Juha, his family and a laughing donkey through 14 adventures, from old Cairo to Damietta, Lake Burullus, Luxor and Port Said. In Egyptian Arabic.',j_t1:'Free, no ads',j_t2:'For all ages',j_t3:'3 difficulty levels',j_btn:'Play now in your browser',j_soon:'Coming soon to Google Play',n_kz:'Kanoo Zaman',kz_kick:'Reels on TikTok & YouTube',kz_h:'Kanoo Zaman',kz_sub:'Egyptian folk proverbs and the stories behind them, wisdom from the Quran and Sunnah, and tales from al-Jahiz — short animated reels with an old-days flavour.',kz_t1:'Folk proverbs',kz_t2:'Islamic wisdom',kz_t3:'Funny tales',kz_t4:'For all ages',kz_fb:'Facebook',kz_yt:'YouTube',kz_tt:'TikTok',kz_soon:'coming soon',n_apps:'Apps',n_soon:'Coming soon',n_kids:'Kids channel',n_more:'Other projects',n_gal:'Photography',g_kick:'Photography',g_sub:'Alongside medicine and apps, I am a photographer well known in Damietta and across Egypt, with many exhibitions and art awards. See my work in my gallery.',g_t1:'Exhibitions',g_t2:'Art awards',g_t3:'Damietta · Egypt',g_btn:'Facebook page',g_go:'Open the gallery',n_about:'About',n_contact:'Contact',alt:'العربية',menu:'Menu',close:'Close menu',
  pill:'Physician · App developer · Egyptian',h1:'Dr. Tarek Heikal<br><em>Apps built by a doctor</em>',
  role:'Oncologist · General Director, Damietta Oncology Center',
  lead:'I am an oncologist and the General Director of Damietta Oncology Center in Egypt. I design and build apps that help doctors at work – and useful apps for everyone.',
@@ -553,7 +575,7 @@ en:{bq_n:'Dr. Bondoq',bq_tap:'Dr. Bondoq – tap me',bq_hero:'Welcome! I’m Dr.
  ct_h:'Let’s talk',ct_sub:'Questions, subscriptions, feedback or collaboration – I would be happy to hear from you.',ct_sup:'Customer support',ft:'© 2026 Dr. Tarek Heikal',ft_priv:'Privacy policy',
  title:'Dr. Tarek Heikal – Oncologist & App Developer'},
 ar:{bq_n:'دكتور بندق',bq_tap:'دكتور بندق – المسني',bq_hero:'أهلاً بيك! أنا دكتور بندق، مرشدك هنا. تعالى أعرّفك على تطبيقات ومشاريع د. طارق.',bq_apps:'دي التطبيقات الجاهزة دلوقتي. اضغط على أي تطبيق تفتح صفحته.',bq_soon:'لسه بكشف على التطبيقات دي… تحت التجربة ونازلة قريب.',bq_ms:'بتذاكر لامتحان ترخيص؟ جرّب السؤال النموذجي واختار إجابة.',bq_gal:'وقت الفن! هنا صور د. طارق الحاصلة على جوايز.',bq_more:'مشاريع معمولة بحب: قصص للأطفال وحكم من زمان.',bq_about:'عايز تعرف مين د. طارق؟ كمّل قراية.',bq_ct:'محتاج حاجة؟ ابعت لـ د. طارق على واتساب ويسعده يساعدك.',
- brand:'د. طارق هيكل',n_kz:'كانوا زمان',kz_kick:'ريلز على تيك توك ويوتيوب',kz_h:'كانوا زمان',kz_sub:'أمثال شعبية مصرية وحكاية أصلها، وحكم من القرآن والسنة، ونوادر الجاحظ وحكايات العرب — ريلز متحرّكة قصيرة بطعم زمان.',kz_t1:'أمثال شعبية',kz_t2:'حكم إسلامية',kz_t3:'مواقف طريفة',kz_t4:'للكبار والصغار',kz_fb:'فيسبوك',kz_yt:'يوتيوب',kz_tt:'تيك توك',kz_soon:'قريباً',n_apps:'التطبيقات',n_soon:'قريباً',n_kids:'قناة الأطفال',n_more:'مشاريع أخرى',n_gal:'التصوير',g_kick:'التصوير الفوتوغرافي',g_sub:'بجانب الطب والتطبيقات، أنا مصوّر فوتوغرافي معروف في دمياط وعلى مستوى مصر، أقمت العديد من المعارض وفزت بكثير من الجوائز الفنية. شاهد أعمالي في معرضي.',g_t1:'معارض فنية',g_t2:'جوائز فنية',g_t3:'دمياط · مصر',g_btn:'صفحة فيسبوك',g_go:'ادخل معرض الصور',n_about:'من أنا',n_contact:'تواصل',alt:'English',menu:'القائمة',close:'إغلاق القائمة',
+ brand:'د. طارق هيكل',j_kick:'لعبة جديدة',j_h:'جحا نزل مصر',j_sub:'اركب مع جحا وعيلته والحمار الضحوك في ١٤ مغامرة: من حواري القاهرة لدمياط وبحيرة البرلس والأقصر وبورسعيد.',j_t1:'مجانية وبدون إعلانات',j_t2:'للكبار والصغار',j_t3:'٣ مستويات صعوبة',j_btn:'العب الآن من المتصفح',j_soon:'قريباً على Google Play',n_kz:'كانوا زمان',kz_kick:'ريلز على تيك توك ويوتيوب',kz_h:'كانوا زمان',kz_sub:'أمثال شعبية مصرية وحكاية أصلها، وحكم من القرآن والسنة، ونوادر الجاحظ وحكايات العرب — ريلز متحرّكة قصيرة بطعم زمان.',kz_t1:'أمثال شعبية',kz_t2:'حكم إسلامية',kz_t3:'مواقف طريفة',kz_t4:'للكبار والصغار',kz_fb:'فيسبوك',kz_yt:'يوتيوب',kz_tt:'تيك توك',kz_soon:'قريباً',n_apps:'التطبيقات',n_soon:'قريباً',n_kids:'قناة الأطفال',n_more:'مشاريع أخرى',n_gal:'التصوير',g_kick:'التصوير الفوتوغرافي',g_sub:'بجانب الطب والتطبيقات، أنا مصوّر فوتوغرافي معروف في دمياط وعلى مستوى مصر، أقمت العديد من المعارض وفزت بكثير من الجوائز الفنية. شاهد أعمالي في معرضي.',g_t1:'معارض فنية',g_t2:'جوائز فنية',g_t3:'دمياط · مصر',g_btn:'صفحة فيسبوك',g_go:'ادخل معرض الصور',n_about:'من أنا',n_contact:'تواصل',alt:'English',menu:'القائمة',close:'إغلاق القائمة',
  pill:'طبيب · مطوّر تطبيقات · مصري',h1:'د. طارق هيكل<br><em>تطبيقات صمّمها طبيب</em>',
  role:'طبيب أورام · مدير عام مركز علاج الأورام بدمياط',
  lead:'أنا طبيب أورام ومدير عام مركز علاج الأورام بدمياط. أصمّم وأطوّر تطبيقات تساعد الأطباء في عملهم – وتطبيقات مفيدة لكل الناس.',
